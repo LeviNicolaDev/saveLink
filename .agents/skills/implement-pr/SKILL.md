@@ -21,5 +21,6 @@ Consolidate all completed story branches for the requested Epic into `feat/epic-
    - Merge each card branch (`feat/us-XX-*`) sequentially in story order using `git merge --no-ff <branch>`.
 4. **Verify Integration:** Run `dotnet test tests/SaveLink.Tests/SaveLink.Tests.csproj` and fix any integration issues or compiler warnings on `feat/epic-XX`.
 5. **Confirm & Create Pull Request:**
+   - **Mandatory PR Body Rule (Windows PowerShell):** NEVER pass `--body` with inline `\n` escape sequences. ALWAYS write the Markdown body with real newlines to a UTF-8 temporary file first (e.g., `Set-Content -Path pr-body.md -Encoding UTF8`), create the PR using `gh pr create --base main --head feat/epic-XX --title "feat(epic-XX): <Epic Title>" --body-file pr-body.md`, and remove `pr-body.md` afterward.
    - Present the list of merged branches, test results, and proposed Markdown PR body to the user, and wait for explicit authorization.
    - Once authorized, push `feat/epic-XX` (`git push -u origin feat/epic-XX`) and run `gh pr create --base main --head feat/epic-XX --title "feat(epic-XX): <Epic Title>" --body-file <temp_pr_body.md>` (deleting the temporary body file afterward), including **Resumo do Épico**, **Cards Implementados** (`US-XX.Y` + `Closes #<issue_number>`), and **Validação**.
