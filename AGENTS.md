@@ -13,3 +13,11 @@
 4. Run `dotnet test` after modifying code and fix any compiler warnings or test failures before completing.
 5. Check `git branch --show-current`: never commit to `main` and never delete any branch. Create commits only on the active feature branch.
 6. Only push and open a Pull Request (`gh pr create`) after explicit user approval, including a concise Markdown summary of the involved cards.
+
+## Layered Rules & Reference Docs
+- Always follow the global constraints in `.github/copilot-instructions.md` (zero code comments, `ArrayPool<byte>` for buffers >= 85KB, `ISecureKeyStore` for secrets, no disk/DB in `SaveLink.Relay`).
+- When editing `src/SaveLink.Core/**`, read `.github/instructions/core-sync.instructions.md`.
+- When editing `src/SaveLink.App/**`, read `.github/instructions/maui-client.instructions.md`.
+- When editing `src/SaveLink.Relay/**`, read `.github/instructions/relay-server.instructions.md`.
+- When editing `tests/SaveLink.Tests/**`, read `.github/instructions/tests.instructions.md`.
+- Epic and User Story map: `docs/cards-and-epics.md`.
