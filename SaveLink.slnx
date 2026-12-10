@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="SaveLink.App/SaveLink.App.csproj" Id="58cb2310-5e32-48d0-a3cb-0d89b6617c60">
+    <Deploy Solution="Debug|*" />
+  </Project>
+  <Project Path="SaveLink.Core/SaveLink.Core.csproj" Id="23db36c5-25ce-4bc6-9fb0-68312ffa5cb1" />
+  <Project Path="SaveLink.Relay/SaveLink.Relay.csproj" Id="942a83fb-60e9-4783-acbb-6c7efc64612b" />
+  <Project Path="SaveLink.Tests/SaveLink.Tests.csproj" Id="463b7042-78cb-4700-b055-90052db1aa22" />
+</Solution>
