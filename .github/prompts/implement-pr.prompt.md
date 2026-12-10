@@ -21,6 +21,7 @@ Consolidate all completed story branches for the requested Epic into an integrat
    - Verify the working tree is clean (`git status --porcelain`). If there are uncommitted changes, stop and report them before switching branches.
    - **Strict Git Guardrails:** NEVER commit directly to `main` and NEVER delete any local or remote branch (`git branch -d/-D` and `git push --delete` are strictly forbidden).
 3. **Create & Consolidate `feat/epic-XX`:**
+   - Verify git branch --show-current equals feat/epic-XX BEFORE executing any git merge command. If git branch --show-current is main, abort immediately.
    - Create `feat/epic-XX` (lowercase, zero-padded two digits, e.g., `feat/epic-01`) from `origin/main` (or `main`): `git checkout -b feat/epic-XX main`.
    - Merge each card branch (`feat/us-XX-*`) sequentially in story order using `git merge --no-ff <branch>` to preserve card history.
    - If a merge conflict occurs, resolve it carefully preserving all card requirements and never deleting code from sibling stories.
