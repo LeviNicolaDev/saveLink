@@ -3,7 +3,7 @@
 ## [EPIC 01] Fundação, Arquitetura da Solução e Core Domain
 - **Objetivo:** Estruturar solution .NET 9 (`Core`, `App`, `Relay`, `Tests`) e regras puras sem dependências de UI/SO.
 - **US-01.1:** Setup da Solution .NET 9, projetos e DI.
-- **US-01.2:** Entidades (`TrackedFileItem`, `PairedDevice`), `VectorClock` e DTOs de protocolo.
+- **US-01.2:** Entidades (`TrackedFileItem`, `DispositivoPareado`), `VectorClock` e DTOs de protocolo.
 - **US-01.3:** Hash SHA-256 e fatiamento (64KB–256KB) com `ArrayPool<byte>`.
 - **US-01.4:** Parser `.savelinkignore` e escopo híbrido (pasta raiz ou arquivos específicos).
 

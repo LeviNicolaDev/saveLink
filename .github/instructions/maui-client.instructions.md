@@ -1,6 +1,6 @@
 ---
 description: "MVVM, XAML, SQLite WAL, SecureStorage, and Windows/Android platform rules for SaveLink.App"
-applyTo: "src/SaveLink.App/**/*"
+applyTo: "SaveLink.App/**/*"
 ---
 
 # SaveLink.App (.NET MAUI) Rules

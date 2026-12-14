@@ -3,8 +3,8 @@
 ## Commands
 - Restore & Build all: `dotnet build SaveLink.sln -c Debug`
 - Run all tests: `dotnet test SaveLink.sln --no-build`
-- Build Core & Relay only (Linux/CI fast check): `dotnet test tests/SaveLink.Tests/SaveLink.Tests.csproj`
-- Run Relay locally: `dotnet run --project src/SaveLink.Relay/SaveLink.Relay.csproj`
+- Build Core & Relay only (Linux/CI fast check): `dotnet test SaveLink.Tests/SaveLink.Tests.csproj`
+- Run Relay locally: `dotnet run --project SaveLink.Relay/SaveLink.Relay.csproj`
 
 ## Execution Protocol for Agents
 1. Read only files directly relevant to the requested User Story (`US-XX.Y`). Do not scan unrelated folders.
@@ -15,9 +15,11 @@
 6. Only push and open a Pull Request (`gh pr create`) after explicit user approval, including a concise Markdown summary of the involved cards.
 
 ## Layered Rules & Reference Docs
+- Ao criar ou editar arquivos `.cs`, siga rigorosamente `.github/instructions/csharp-style.instructions.md`.
+- Ao criar ou editar testes em `SaveLink.Tests/**`, siga rigorosamente `.github/instructions/tests.instructions.md`.
 - Always follow the global constraints in `.github/copilot-instructions.md` (zero code comments, `ArrayPool<byte>` for buffers >= 85KB, `ISecureKeyStore` for secrets, no disk/DB in `SaveLink.Relay`).
-- When editing `src/SaveLink.Core/**`, read `.github/instructions/core-sync.instructions.md`.
-- When editing `src/SaveLink.App/**`, read `.github/instructions/maui-client.instructions.md`.
-- When editing `src/SaveLink.Relay/**`, read `.github/instructions/relay-server.instructions.md`.
-- When editing `tests/SaveLink.Tests/**`, read `.github/instructions/tests.instructions.md`.
-- Epic and User Story map: `docs/cards-and-epics.md`.
+- When editing `SaveLink.Core/**`, read `.github/instructions/core-sync.instructions.md`.
+- When editing `SaveLink.App/**`, read `.github/instructions/maui-client.instructions.md`.
+- When editing `SaveLink.Relay/**`, read `.github/instructions/relay-server.instructions.md`.
+- When editing `SaveLink.Tests/**`, read `.github/instructions/tests.instructions.md`.
+- Epic and User Story map: `.docs/cards-and-epics.md`.

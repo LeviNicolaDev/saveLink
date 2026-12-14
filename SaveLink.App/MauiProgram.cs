@@ -1,25 +1,26 @@
+﻿using CommunityToolkit.Maui;
 using Microsoft.Extensions.Logging;
 
-namespace SaveLink.App
+namespace SaveLink.App;
+
+public static class MauiProgram
 {
-    public static class MauiProgram
-    {
-        public static MauiApp CreateMauiApp()
-        {
-            var builder = MauiApp.CreateBuilder();
-            builder
-                .UseMauiApp<App>()
-                .ConfigureFonts(fonts =>
-                {
-                    fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-                    fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
-                });
+	public static MauiApp CreateMauiApp()
+	{
+		var construtorAplicativo = MauiApp.CreateBuilder();
+		construtorAplicativo
+			.UseMauiApp<App>()
+			.UseMauiCommunityToolkit()
+			.ConfigureFonts(configuradorFontes =>
+			{
+				configuradorFontes.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
+				configuradorFontes.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+			});
 
 #if DEBUG
-    		builder.Logging.AddDebug();
+		construtorAplicativo.Logging.AddDebug();
 #endif
 
-            return builder.Build();
-        }
-    }
+		return construtorAplicativo.Build();
+	}
 }
