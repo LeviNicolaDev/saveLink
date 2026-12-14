@@ -2,10 +2,10 @@
 
 ## Stack & Projects
 - `.NET 9` (`C# 13`), nullable enabled, implicit usings enabled.
-- `src/SaveLink.Core`: pure domain, sync engine, crypto, chunking (`net9.0`, zero OS/UI dependencies).
-- `src/SaveLink.App`: `.NET MAUI` client (`net9.0-windows10.0.19041.0;net9.0-android`), strict MVVM (`CommunityToolkit.Mvvm`), SQLite WAL.
-- `src/SaveLink.Relay`: `ASP.NET Core SignalR` stateless relay (`net9.0`, RAM-only, no DB/disk).
-- `tests/SaveLink.Tests`: `xUnit` + `Moq` + `WebApplicationFactory`.
+- `SaveLink.Core`: pure domain, sync engine, crypto, chunking (`net9.0`, zero OS/UI dependencies).
+- `SaveLink.App`: `.NET MAUI` client (`net9.0-windows10.0.19041.0;net9.0-android`), strict MVVM (`CommunityToolkit.Mvvm`), SQLite WAL.
+- `SaveLink.Relay`: `ASP.NET Core SignalR` stateless relay (`net9.0`, RAM-only, no DB/disk).
+- `SaveLink.Tests`: `xUnit` + `Moq` + `WebApplicationFactory`.
 
 ## Hard Constraints
 - NEVER write comments in any code (`//`, `/* */`, or XML doc `///`). Code must be self-explanatory via naming.

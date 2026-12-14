@@ -1,6 +1,6 @@
 ---
 description: "Stateless SignalR relay rules for zero-cost 512MB container hosting"
-applyTo: "src/SaveLink.Relay/**/*.cs"
+applyTo: "SaveLink.Relay/**/*.cs"
 ---
 
 # SaveLink.Relay Rules

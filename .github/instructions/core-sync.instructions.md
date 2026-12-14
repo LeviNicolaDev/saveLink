@@ -1,6 +1,6 @@
 ---
 description: "Domain, sync engine, chunking, cryptography, and conflict rules for SaveLink.Core"
-applyTo: "src/SaveLink.Core/**/*.cs"
+applyTo: "SaveLink.Core/**/*.cs"
 ---
 
 # SaveLink.Core Rules
