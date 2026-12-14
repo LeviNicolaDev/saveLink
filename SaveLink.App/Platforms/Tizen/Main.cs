@@ -4,13 +4,13 @@ using Microsoft.Maui.Hosting;
 
 namespace SaveLink.App;
 
-class Program : MauiApplication
+internal sealed class Main : MauiApplication
 {
 	protected override MauiApp CreateMauiApp() => MauiProgram.CreateMauiApp();
 
-	static void Main(string[] args)
+	private static void Main(string[] argumentos)
 	{
-		var app = new Program();
-		app.Run(args);
+		var aplicativo = new Main();
+		aplicativo.Run(argumentos);
 	}
 }

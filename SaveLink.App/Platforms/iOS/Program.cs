@@ -3,10 +3,10 @@ using UIKit;
 
 namespace SaveLink.App;
 
-public class Program
+internal static class Program
 {
-	static void Main(string[] args)
+	private static void Main(string[] argumentos)
 	{
-		UIApplication.Main(args, null, typeof(AppDelegate));
+		UIApplication.Main(argumentos, null, typeof(AppDelegate));
 	}
 }

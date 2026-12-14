@@ -4,62 +4,62 @@ namespace SaveLink.Tests;
 
 public sealed class SaveLinkIgnoreEvaluatorTests : IAsyncLifetime
 {
-    private readonly string _temporaryDirectory = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+    private readonly string _diretorioTemporario = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
 
     public Task InitializeAsync()
     {
-        Directory.CreateDirectory(_temporaryDirectory);
+        Directory.CreateDirectory(_diretorioTemporario);
         return Task.CompletedTask;
     }
 
     public Task DisposeAsync()
     {
-        Directory.Delete(_temporaryDirectory, recursive: true);
+        Directory.Delete(_diretorioTemporario, recursive: true);
         return Task.CompletedTask;
     }
 
     [Fact]
-    public async Task ShouldIgnore_GlobalRules_SupportWildcardsAndNestedPaths()
+    public async Task DeveIgnorar_QuandoRegraGlobalTemCuringas_DeveIdentificarArquivosAninhados()
     {
         await File.WriteAllTextAsync(
-            Path.Combine(_temporaryDirectory, ".savelinkignore"),
+            Path.Combine(_diretorioTemporario, ".savelinkignore"),
             "# generated files\n*.tmp\ncache/**\nreport-?.txt\n**/secrets.txt\n");
-        var evaluator = await SaveLinkIgnoreEvaluator.LoadAsync(_temporaryDirectory);
+        var avaliador = await AvaliadorRegrasIgnoradas.CarregarAsync(_diretorioTemporario);
 
-        Assert.True(evaluator.ShouldIgnore("draft.tmp"));
-        Assert.True(evaluator.ShouldIgnore("folder/draft.tmp"));
-        Assert.True(evaluator.ShouldIgnore("cache/nested/item.bin"));
-        Assert.True(evaluator.ShouldIgnore("report-1.txt"));
-        Assert.True(evaluator.ShouldIgnore("folder/deep/secrets.txt"));
-        Assert.False(evaluator.ShouldIgnore("report-10.txt"));
-        Assert.False(evaluator.ShouldIgnore("notes.txt"));
+        Assert.True(avaliador.DeveIgnorar("draft.tmp"));
+        Assert.True(avaliador.DeveIgnorar("folder/draft.tmp"));
+        Assert.True(avaliador.DeveIgnorar("cache/nested/item.bin"));
+        Assert.True(avaliador.DeveIgnorar("report-1.txt"));
+        Assert.True(avaliador.DeveIgnorar("folder/deep/secrets.txt"));
+        Assert.False(avaliador.DeveIgnorar("report-10.txt"));
+        Assert.False(avaliador.DeveIgnorar("notes.txt"));
     }
 
     [Fact]
-    public async Task ShouldIgnore_LocalRules_ApplyOnlyWithinTheirDirectory()
+    public async Task DeveIgnorar_QuandoRegraEstaEmSubdiretorio_DeveAplicarSomenteNesseLocal()
     {
-        var localDirectory = Path.Combine(_temporaryDirectory, "private");
-        Directory.CreateDirectory(localDirectory);
-        await File.WriteAllTextAsync(Path.Combine(localDirectory, ".savelinkignore"), "*.secret\n");
-        var evaluator = await SaveLinkIgnoreEvaluator.LoadAsync(_temporaryDirectory);
+        var diretorioPrivado = Path.Combine(_diretorioTemporario, "private");
+        Directory.CreateDirectory(diretorioPrivado);
+        await File.WriteAllTextAsync(Path.Combine(diretorioPrivado, ".savelinkignore"), "*.secret\n");
+        var avaliador = await AvaliadorRegrasIgnoradas.CarregarAsync(_diretorioTemporario);
 
-        Assert.True(evaluator.ShouldIgnore("private/key.secret"));
-        Assert.False(evaluator.ShouldIgnore("public/key.secret"));
-        Assert.False(evaluator.ShouldIgnore("key.secret"));
+        Assert.True(avaliador.DeveIgnorar("private/key.secret"));
+        Assert.False(avaliador.DeveIgnorar("public/key.secret"));
+        Assert.False(avaliador.DeveIgnorar("key.secret"));
     }
 
     [Fact]
-    public async Task ShouldIgnore_LocalNegation_OverridesEarlierGlobalRule()
+    public async Task DeveIgnorar_QuandoRegraLocalNegada_DeveSubstituirRegraGlobalAnterior()
     {
-        var localDirectory = Path.Combine(_temporaryDirectory, "documents");
-        Directory.CreateDirectory(localDirectory);
-        await File.WriteAllTextAsync(Path.Combine(_temporaryDirectory, ".savelinkignore"), "*.log\n");
-        await File.WriteAllTextAsync(Path.Combine(localDirectory, ".savelinkignore"), "!keep.log\n");
-        var evaluator = await SaveLinkIgnoreEvaluator.LoadAsync(_temporaryDirectory);
+        var diretorioDocumentos = Path.Combine(_diretorioTemporario, "documents");
+        Directory.CreateDirectory(diretorioDocumentos);
+        await File.WriteAllTextAsync(Path.Combine(_diretorioTemporario, ".savelinkignore"), "*.log\n");
+        await File.WriteAllTextAsync(Path.Combine(diretorioDocumentos, ".savelinkignore"), "!keep.log\n");
+        var avaliador = await AvaliadorRegrasIgnoradas.CarregarAsync(_diretorioTemporario);
 
-        Assert.False(evaluator.ShouldIgnore("documents/keep.log"));
-        Assert.True(evaluator.ShouldIgnore("documents/other.log"));
-        Assert.True(evaluator.ShouldIgnore("other/keep.log"));
+        Assert.False(avaliador.DeveIgnorar("documents/keep.log"));
+        Assert.True(avaliador.DeveIgnorar("documents/other.log"));
+        Assert.True(avaliador.DeveIgnorar("other/keep.log"));
     }
 
     [Theory]
@@ -70,14 +70,12 @@ public sealed class SaveLinkIgnoreEvaluatorTests : IAsyncLifetime
     [InlineData("nested/upload.part")]
     [InlineData("database-wal")]
     [InlineData("nested/database-shm")]
-    public async Task ShouldIgnore_SecurityRulesCannotBeOverridden(string relativePath)
+    public async Task DeveIgnorar_QuandoCaminhoEstaExcluidoPorSeguranca_DeveIgnorarMesmoComNegacao(string caminhoRelativo)
     {
-        await File.WriteAllTextAsync(
-            Path.Combine(_temporaryDirectory, ".savelinkignore"),
-            "!**\n");
-        var evaluator = await SaveLinkIgnoreEvaluator.LoadAsync(_temporaryDirectory);
+        await File.WriteAllTextAsync(Path.Combine(_diretorioTemporario, ".savelinkignore"), "!**\n");
+        var avaliador = await AvaliadorRegrasIgnoradas.CarregarAsync(_diretorioTemporario);
 
-        Assert.True(evaluator.ShouldIgnore(relativePath));
+        Assert.True(avaliador.DeveIgnorar(caminhoRelativo));
     }
 
     [Theory]
@@ -85,57 +83,59 @@ public sealed class SaveLinkIgnoreEvaluatorTests : IAsyncLifetime
     [InlineData("C:\\outside.txt")]
     [InlineData("/outside.txt")]
     [InlineData("folder/../outside.txt")]
-    public async Task ShouldIgnore_InvalidRelativePath_Throws(string relativePath)
+    public async Task DeveIgnorar_QuandoCaminhoRelativoEInvalido_DeveLancarExcecao(string caminhoRelativo)
     {
-        var evaluator = await SaveLinkIgnoreEvaluator.LoadAsync(_temporaryDirectory);
+        var avaliador = await AvaliadorRegrasIgnoradas.CarregarAsync(_diretorioTemporario);
 
-        Assert.Throws<ArgumentException>(() => evaluator.ShouldIgnore(relativePath));
+        Assert.Throws<ArgumentException>(() => avaliador.DeveIgnorar(caminhoRelativo));
     }
 
     [Fact]
-    public async Task LoadAsync_MissingRootDirectory_Throws()
+    public async Task CarregarAsync_QuandoDiretorioRaizNaoExiste_DeveLancarExcecao()
     {
-        var missingDirectory = Path.Combine(_temporaryDirectory, "missing");
+        var diretorioInexistente = Path.Combine(_diretorioTemporario, "missing");
 
-        await Assert.ThrowsAsync<DirectoryNotFoundException>(() => SaveLinkIgnoreEvaluator.LoadAsync(missingDirectory));
+        await Assert.ThrowsAsync<DirectoryNotFoundException>(
+            () => AvaliadorRegrasIgnoradas.CarregarAsync(diretorioInexistente));
     }
 
     [Fact]
-    public async Task SyncScope_FullFolder_UsesIgnoreAndSecurityRules()
+    public async Task EscopoSincronizacao_QuandoPastaCompleta_DeveAplicarRegrasDeExclusao()
     {
-        await File.WriteAllTextAsync(Path.Combine(_temporaryDirectory, ".savelinkignore"), "*.tmp\n");
-        var evaluator = await SaveLinkIgnoreEvaluator.LoadAsync(_temporaryDirectory);
-        var scope = new SyncScope(_temporaryDirectory, evaluator);
+        await File.WriteAllTextAsync(Path.Combine(_diretorioTemporario, ".savelinkignore"), "*.tmp\n");
+        var avaliador = await AvaliadorRegrasIgnoradas.CarregarAsync(_diretorioTemporario);
+        var escopo = new EscopoSincronizacao(_diretorioTemporario, avaliador);
 
-        Assert.Equal(SyncScopeMode.FullFolder, scope.Mode);
-        Assert.True(scope.ShouldInclude("notes.txt"));
-        Assert.True(scope.ShouldIgnore("draft.tmp"));
-        Assert.True(scope.ShouldIgnore(".savelink_trash/file.txt"));
+        Assert.Equal(ModoEscopoSincronizacao.PastaCompleta, escopo.Modo);
+        Assert.True(escopo.DeveIncluir("notes.txt"));
+        Assert.True(escopo.DeveIgnorar("draft.tmp"));
+        Assert.True(escopo.DeveIgnorar(".savelink_trash/file.txt"));
     }
 
     [Fact]
-    public async Task SyncScope_SelectiveFiles_IncludesOnlyExplicitNonIgnoredFiles()
+    public async Task EscopoSincronizacao_QuandoArquivosSaoSelecionados_DeveIncluirSomenteArquivosPermitidos()
     {
-        await File.WriteAllTextAsync(Path.Combine(_temporaryDirectory, ".savelinkignore"), "*.tmp\n");
-        var evaluator = await SaveLinkIgnoreEvaluator.LoadAsync(_temporaryDirectory);
-        var scope = new SyncScope(
-            _temporaryDirectory,
+        await File.WriteAllTextAsync(Path.Combine(_diretorioTemporario, ".savelinkignore"), "*.tmp\n");
+        var avaliador = await AvaliadorRegrasIgnoradas.CarregarAsync(_diretorioTemporario);
+        var escopo = new EscopoSincronizacao(
+            _diretorioTemporario,
             ["notes.txt", "draft.tmp", ".savelink_trash/deleted.txt"],
-            evaluator);
+            avaliador);
 
-        Assert.Equal(SyncScopeMode.SelectiveFiles, scope.Mode);
-        Assert.True(scope.ShouldInclude("notes.txt"));
-        Assert.False(scope.ShouldInclude("other.txt"));
-        Assert.True(scope.ShouldIgnore("draft.tmp"));
-        Assert.True(scope.ShouldIgnore(".savelink_trash/deleted.txt"));
-        Assert.Equal(3, scope.SelectedFiles.Count);
+        Assert.Equal(ModoEscopoSincronizacao.ArquivosSelecionados, escopo.Modo);
+        Assert.True(escopo.DeveIncluir("notes.txt"));
+        Assert.False(escopo.DeveIncluir("other.txt"));
+        Assert.True(escopo.DeveIgnorar("draft.tmp"));
+        Assert.True(escopo.DeveIgnorar(".savelink_trash/deleted.txt"));
+        Assert.Equal(3, escopo.CaminhosSelecionados.Count);
     }
 
     [Fact]
-    public async Task SyncScope_SelectiveFiles_RejectsPathsOutsideTheRoot()
+    public async Task EscopoSincronizacao_QuandoArquivoFicaForaDaRaiz_DeveRejeitarCaminho()
     {
-        var evaluator = await SaveLinkIgnoreEvaluator.LoadAsync(_temporaryDirectory);
+        var avaliador = await AvaliadorRegrasIgnoradas.CarregarAsync(_diretorioTemporario);
 
-        Assert.Throws<ArgumentException>(() => new SyncScope(_temporaryDirectory, ["../outside.txt"], evaluator));
+        Assert.Throws<ArgumentException>(
+            () => new EscopoSincronizacao(_diretorioTemporario, ["../outside.txt"], avaliador));
     }
 }

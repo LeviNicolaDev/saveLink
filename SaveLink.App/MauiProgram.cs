@@ -7,20 +7,20 @@ public static class MauiProgram
 {
 	public static MauiApp CreateMauiApp()
 	{
-		var builder = MauiApp.CreateBuilder();
-		builder
+		var construtorAplicativo = MauiApp.CreateBuilder();
+		construtorAplicativo
 			.UseMauiApp<App>()
 			.UseMauiCommunityToolkit()
-			.ConfigureFonts(fonts =>
+			.ConfigureFonts(configuradorFontes =>
 			{
-				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+				configuradorFontes.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
+				configuradorFontes.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
 			});
 
 #if DEBUG
-		builder.Logging.AddDebug();
+		construtorAplicativo.Logging.AddDebug();
 #endif
 
-		return builder.Build();
+		return construtorAplicativo.Build();
 	}
 }

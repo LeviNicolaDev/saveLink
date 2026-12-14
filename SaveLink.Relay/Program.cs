@@ -1,9 +1,9 @@
-var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddSignalR();
+var construtorAplicativo = WebApplication.CreateBuilder(args);
+construtorAplicativo.Services.AddSignalR();
 
-var app = builder.Build();
+var aplicativo = construtorAplicativo.Build();
 
-app.MapGet("/", () => "Hello World!");
-app.MapGet("/health", () => Results.Ok());
+aplicativo.MapGet("/", () => "Hello World!");
+aplicativo.MapGet("/health", () => Results.Ok());
 
-app.Run();
+aplicativo.Run();

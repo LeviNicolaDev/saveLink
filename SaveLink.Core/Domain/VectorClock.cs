@@ -4,85 +4,96 @@ namespace SaveLink.Core.Domain;
 
 public sealed class VectorClock
 {
-    private readonly Dictionary<Guid, long> _sequenceNumbers;
+    private readonly Dictionary<Guid, long> _numerosSequenciais;
 
     public VectorClock()
         : this(new Dictionary<Guid, long>())
     {
     }
 
-    public VectorClock(IReadOnlyDictionary<Guid, long> sequenceNumbers)
+    public VectorClock(IReadOnlyDictionary<Guid, long> numerosSequenciais)
     {
-        ArgumentNullException.ThrowIfNull(sequenceNumbers);
+        ArgumentNullException.ThrowIfNull(numerosSequenciais);
 
-        _sequenceNumbers = new Dictionary<Guid, long>(sequenceNumbers.Count);
-        foreach (var (deviceId, sequenceNumber) in sequenceNumbers)
+        _numerosSequenciais = new Dictionary<Guid, long>(numerosSequenciais.Count);
+        foreach (var (idDispositivo, numeroSequencial) in numerosSequenciais)
         {
-            if (sequenceNumber < 0)
+            if (numeroSequencial < 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(sequenceNumbers), "Sequence numbers cannot be negative.");
+                throw new ArgumentOutOfRangeException(
+                    nameof(numerosSequenciais),
+                    "Os números sequenciais não podem ser negativos.");
             }
 
-            _sequenceNumbers.Add(deviceId, sequenceNumber);
+            _numerosSequenciais.Add(idDispositivo, numeroSequencial);
         }
     }
 
     public IReadOnlyDictionary<Guid, long> SequenceNumbers =>
-        new ReadOnlyDictionary<Guid, long>(new Dictionary<Guid, long>(_sequenceNumbers));
+        new ReadOnlyDictionary<Guid, long>(new Dictionary<Guid, long>(_numerosSequenciais));
 
-    public long GetSequenceNumber(Guid deviceId) =>
-        _sequenceNumbers.GetValueOrDefault(deviceId);
+    public long ObterNumeroSequencial(Guid idDispositivo) =>
+        _numerosSequenciais.GetValueOrDefault(idDispositivo);
 
-    public void Increment(Guid deviceId)
+    public void Incrementar(Guid idDispositivo)
     {
-        var currentSequenceNumber = GetSequenceNumber(deviceId);
-        _sequenceNumbers[deviceId] = checked(currentSequenceNumber + 1);
+        var numeroSequencialAtual = ObterNumeroSequencial(idDispositivo);
+        _numerosSequenciais[idDispositivo] = checked(numeroSequencialAtual + 1);
     }
 
-    public void Merge(VectorClock other)
+    public void Mesclar(VectorClock outroRelogio)
     {
-        ArgumentNullException.ThrowIfNull(other);
+        ArgumentNullException.ThrowIfNull(outroRelogio);
 
-        foreach (var (deviceId, sequenceNumber) in other._sequenceNumbers.ToArray())
+        foreach (var (idDispositivo, numeroSequencial) in outroRelogio._numerosSequenciais.ToArray())
         {
-            _sequenceNumbers[deviceId] = Math.Max(GetSequenceNumber(deviceId), sequenceNumber);
+            _numerosSequenciais[idDispositivo] = Math.Max(
+                ObterNumeroSequencial(idDispositivo),
+                numeroSequencial);
         }
     }
 
-    public VectorClockRelation CompareTo(VectorClock other)
+    public RelacaoRelogioVetorial CompararCom(VectorClock outroRelogio)
     {
-        ArgumentNullException.ThrowIfNull(other);
+        ArgumentNullException.ThrowIfNull(outroRelogio);
 
-        var hasSmallerSequenceNumber = false;
-        var hasLargerSequenceNumber = false;
+        var encontrouNumeroMenor = false;
+        var encontrouNumeroMaior = false;
 
-        foreach (var deviceId in _sequenceNumbers.Keys.Concat(other._sequenceNumbers.Keys).Distinct())
+        foreach (var idDispositivo in _numerosSequenciais.Keys.Concat(outroRelogio._numerosSequenciais.Keys).Distinct())
         {
-            var currentSequenceNumber = GetSequenceNumber(deviceId);
-            var otherSequenceNumber = other.GetSequenceNumber(deviceId);
+            CompararNumerosSequenciais(
+                idDispositivo,
+                outroRelogio,
+                ref encontrouNumeroMenor,
+                ref encontrouNumeroMaior);
 
-            if (currentSequenceNumber < otherSequenceNumber)
+            if (encontrouNumeroMenor && encontrouNumeroMaior)
             {
-                hasSmallerSequenceNumber = true;
-            }
-            else if (currentSequenceNumber > otherSequenceNumber)
-            {
-                hasLargerSequenceNumber = true;
-            }
-
-            if (hasSmallerSequenceNumber && hasLargerSequenceNumber)
-            {
-                return VectorClockRelation.Concurrent;
+                return RelacaoRelogioVetorial.Concorrente;
             }
         }
 
-        if (hasSmallerSequenceNumber)
+        if (encontrouNumeroMenor)
         {
-            return VectorClockRelation.HappenedBefore;
+            return RelacaoRelogioVetorial.AconteceuAntes;
         }
 
-        return hasLargerSequenceNumber
-            ? VectorClockRelation.HappenedAfter
-            : VectorClockRelation.Equal;
+        return encontrouNumeroMaior
+            ? RelacaoRelogioVetorial.AconteceuDepois
+            : RelacaoRelogioVetorial.Igual;
+    }
+
+    private void CompararNumerosSequenciais(
+        Guid idDispositivo,
+        VectorClock outroRelogio,
+        ref bool encontrouNumeroMenor,
+        ref bool encontrouNumeroMaior)
+    {
+        var numeroAtual = ObterNumeroSequencial(idDispositivo);
+        var numeroRemoto = outroRelogio.ObterNumeroSequencial(idDispositivo);
+
+        encontrouNumeroMenor |= numeroAtual < numeroRemoto;
+        encontrouNumeroMaior |= numeroAtual > numeroRemoto;
     }
 }

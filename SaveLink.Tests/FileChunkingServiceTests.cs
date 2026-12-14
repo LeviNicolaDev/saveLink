@@ -6,151 +6,206 @@ namespace SaveLink.Tests;
 
 public sealed class FileChunkingServiceTests : IAsyncLifetime
 {
-    private const int ChunkSize = 65536;
-    private readonly string _temporaryDirectory = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+    private const int TamanhoBloco = 65536;
+    private readonly string _diretorioTemporario = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
 
     public Task InitializeAsync()
     {
-        Directory.CreateDirectory(_temporaryDirectory);
+        Directory.CreateDirectory(_diretorioTemporario);
         return Task.CompletedTask;
     }
 
     public Task DisposeAsync()
     {
-        Directory.Delete(_temporaryDirectory, recursive: true);
+        Directory.Delete(_diretorioTemporario, recursive: true);
         return Task.CompletedTask;
     }
 
     [Fact]
-    public async Task ChunkFileAsync_ReconstructedChunksMatchOriginalSha256()
+    public async Task DividirArquivoAsync_QuandoBlocosSaoReconstruidos_DevePreservarHashOriginal()
     {
-        var sourcePath = Path.Combine(_temporaryDirectory, "source.bin");
-        var reconstructedPath = Path.Combine(_temporaryDirectory, "reconstructed.bin");
-        var fileLength = ChunkSize * 2 + 19;
-        await CreateFileAsync(sourcePath, fileLength);
-        var service = new FileChunkingService();
+        var caminhoArquivoOriginal = Path.Combine(_diretorioTemporario, "source.bin");
+        var caminhoArquivoReconstruido = Path.Combine(_diretorioTemporario, "reconstructed.bin");
+        var tamanhoArquivo = TamanhoBloco * 2 + 19;
+        await CriarArquivoAsync(caminhoArquivoOriginal, tamanhoArquivo);
+        var servico = new ServicoDivisaoArquivo();
 
-        var result = await service.ChunkFileAsync(sourcePath, ChunkSize);
+        var resultado = await servico.DividirArquivoAsync(caminhoArquivoOriginal, TamanhoBloco);
 
-        Assert.Equal(3, result.Chunks.Count);
+        Assert.Equal(3, resultado.Blocos.Count);
         Assert.Collection(
-            result.Chunks,
-            chunk => Assert.Equal((0, 0L, ChunkSize), (chunk.ChunkIndex, chunk.Offset, chunk.Length)),
-            chunk => Assert.Equal((1, (long)ChunkSize, ChunkSize), (chunk.ChunkIndex, chunk.Offset, chunk.Length)),
-            chunk => Assert.Equal((2, (long)ChunkSize * 2, 19), (chunk.ChunkIndex, chunk.Offset, chunk.Length)));
+            resultado.Blocos,
+            bloco => Assert.Equal((0, 0L, TamanhoBloco), (bloco.IndiceBloco, bloco.Deslocamento, bloco.Comprimento)),
+            bloco => Assert.Equal((1, (long)TamanhoBloco, TamanhoBloco), (bloco.IndiceBloco, bloco.Deslocamento, bloco.Comprimento)),
+            bloco => Assert.Equal((2, (long)TamanhoBloco * 2, 19), (bloco.IndiceBloco, bloco.Deslocamento, bloco.Comprimento)));
 
-        using var reconstructedHash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
-        var buffer = ArrayPool<byte>.Shared.Rent(ChunkSize);
-        long reconstructedLength = 0;
+        var resultadoReconstrucao = await ReconstruirArquivoAsync(
+            caminhoArquivoOriginal,
+            caminhoArquivoReconstruido,
+            resultado.Blocos);
+        var hashOriginal = await CalcularHashSha256Async(caminhoArquivoOriginal);
+        var hashReconstruido = await CalcularHashSha256Async(caminhoArquivoReconstruido);
 
-        try
-        {
-            await using var source = new FileStream(sourcePath, FileMode.Open, FileAccess.Read, FileShare.Read, bufferSize: 1, FileOptions.Asynchronous | FileOptions.SequentialScan);
-            await using var reconstructed = new FileStream(reconstructedPath, FileMode.CreateNew, FileAccess.Write, FileShare.None, bufferSize: 1, FileOptions.Asynchronous | FileOptions.SequentialScan);
-
-            foreach (var chunk in result.Chunks)
-            {
-                source.Position = chunk.Offset;
-                using var chunkHash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
-                var remaining = chunk.Length;
-
-                while (remaining > 0)
-                {
-                    var read = await source.ReadAsync(buffer.AsMemory(0, Math.Min(remaining, buffer.Length)));
-                    Assert.True(read > 0);
-                    await reconstructed.WriteAsync(buffer.AsMemory(0, read));
-                    reconstructedHash.AppendData(buffer.AsSpan(0, read));
-                    chunkHash.AppendData(buffer.AsSpan(0, read));
-                    remaining -= read;
-                    reconstructedLength += read;
-                }
-
-                Assert.Equal(chunk.Sha256, Convert.ToHexString(chunkHash.GetHashAndReset()).ToLowerInvariant());
-            }
-        }
-        finally
-        {
-            ArrayPool<byte>.Shared.Return(buffer, clearArray: true);
-        }
-
-        var reconstructedSha256 = Convert.ToHexString(reconstructedHash.GetHashAndReset()).ToLowerInvariant();
-        await using var original = new FileStream(sourcePath, FileMode.Open, FileAccess.Read, FileShare.Read);
-        var originalSha256 = Convert.ToHexString(await SHA256.HashDataAsync(original)).ToLowerInvariant();
-        await using var reconstructedFile = new FileStream(reconstructedPath, FileMode.Open, FileAccess.Read, FileShare.Read);
-        var reconstructedFileSha256 = Convert.ToHexString(await SHA256.HashDataAsync(reconstructedFile)).ToLowerInvariant();
-
-        Assert.Equal(fileLength, reconstructedLength);
-        Assert.Equal(originalSha256, result.FileSha256);
-        Assert.Equal(originalSha256, reconstructedSha256);
-        Assert.Equal(originalSha256, reconstructedFileSha256);
+        Assert.Equal(tamanhoArquivo, resultadoReconstrucao.Tamanho);
+        Assert.Equal(hashOriginal, resultado.HashArquivoSha256);
+        Assert.Equal(hashOriginal, resultadoReconstrucao.HashSha256);
+        Assert.Equal(hashOriginal, hashReconstruido);
     }
 
     [Fact]
-    public async Task ChunkFileAsync_LargeFile_ProcessesAllChunksAndMatchesSha256()
+    public async Task DividirArquivoAsync_QuandoArquivoGrande_DeveProcessarTodosOsBlocos()
     {
-        var filePath = Path.Combine(_temporaryDirectory, "large.bin");
-        var fileLength = 101 * 1024 * 1024;
-        await CreateFileAsync(filePath, fileLength);
-        var service = new FileChunkingService();
+        var caminhoArquivo = Path.Combine(_diretorioTemporario, "large.bin");
+        var tamanhoArquivo = 101 * 1024 * 1024;
+        await CriarArquivoAsync(caminhoArquivo, tamanhoArquivo);
+        var servico = new ServicoDivisaoArquivo();
 
-        var result = await service.ChunkFileAsync(filePath);
+        var resultado = await servico.DividirArquivoAsync(caminhoArquivo);
 
-        await using var source = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read);
-        var expectedHash = Convert.ToHexString(await SHA256.HashDataAsync(source)).ToLowerInvariant();
+        await using var fluxoArquivo = new FileStream(caminhoArquivo, FileMode.Open, FileAccess.Read, FileShare.Read);
+        var hashEsperado = Convert.ToHexString(await SHA256.HashDataAsync(fluxoArquivo)).ToLowerInvariant();
 
-        Assert.Equal(808, result.Chunks.Count);
-        Assert.Equal((long)fileLength, result.Chunks.Sum(chunk => (long)chunk.Length));
-        Assert.Equal(expectedHash, result.FileSha256);
+        Assert.Equal(808, resultado.Blocos.Count);
+        Assert.Equal((long)tamanhoArquivo, resultado.Blocos.Sum(bloco => (long)bloco.Comprimento));
+        Assert.Equal(hashEsperado, resultado.HashArquivoSha256);
     }
 
     [Fact]
-    public async Task ChunkFileAsync_EmptyFile_ReturnsSha256OfEmptyContent()
+    public async Task DividirArquivoAsync_QuandoArquivoVazio_DeveRetornarHashDoConteudoVazio()
     {
-        var filePath = Path.Combine(_temporaryDirectory, "empty.bin");
-        await File.WriteAllBytesAsync(filePath, []);
-        var service = new FileChunkingService();
+        var caminhoArquivo = Path.Combine(_diretorioTemporario, "empty.bin");
+        await File.WriteAllBytesAsync(caminhoArquivo, []);
+        var servico = new ServicoDivisaoArquivo();
 
-        var result = await service.ChunkFileAsync(filePath, ChunkSize);
+        var resultado = await servico.DividirArquivoAsync(caminhoArquivo, TamanhoBloco);
 
-        Assert.Empty(result.Chunks);
-        Assert.Equal("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", result.FileSha256);
+        Assert.Empty(resultado.Blocos);
+        Assert.Equal("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", resultado.HashArquivoSha256);
     }
 
     [Theory]
     [InlineData(65535)]
     [InlineData(262145)]
-    public async Task ChunkFileAsync_ChunkSizeOutsideSupportedRange_Throws(int chunkSize)
+    public async Task DividirArquivoAsync_QuandoTamanhoBlocoSaiDoLimite_DeveLancarExcecao(int tamanhoBloco)
     {
-        var service = new FileChunkingService();
+        var servico = new ServicoDivisaoArquivo();
 
-        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => service.ChunkFileAsync("unused.bin", chunkSize));
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(
+            () => servico.DividirArquivoAsync("unused.bin", tamanhoBloco));
     }
 
-    private async Task CreateFileAsync(string filePath, int length)
+    private async Task CriarArquivoAsync(string caminhoArquivo, int tamanhoArquivo)
     {
-        var buffer = ArrayPool<byte>.Shared.Rent(ChunkSize);
-        var bytesWritten = 0;
+        var buffer = ArrayPool<byte>.Shared.Rent(TamanhoBloco);
+        var bytesGravados = 0;
 
         try
         {
-            await using var stream = new FileStream(filePath, FileMode.CreateNew, FileAccess.Write, FileShare.None, bufferSize: 1, FileOptions.Asynchronous | FileOptions.SequentialScan);
+            await using var fluxoArquivo = new FileStream(
+                caminhoArquivo,
+                FileMode.CreateNew,
+                FileAccess.Write,
+                FileShare.None,
+                bufferSize: 4096,
+                FileOptions.Asynchronous | FileOptions.SequentialScan);
 
-            while (bytesWritten < length)
+            while (bytesGravados < tamanhoArquivo)
             {
-                var count = Math.Min(buffer.Length, length - bytesWritten);
-
-                for (var index = 0; index < count; index++)
-                {
-                    buffer[index] = (byte)((bytesWritten + index) % 251);
-                }
-
-                await stream.WriteAsync(buffer.AsMemory(0, count));
-                bytesWritten += count;
+                var quantidadeBytes = Math.Min(buffer.Length, tamanhoArquivo - bytesGravados);
+                PreencherBuffer(buffer, quantidadeBytes, bytesGravados);
+                await fluxoArquivo.WriteAsync(buffer.AsMemory(0, quantidadeBytes));
+                bytesGravados += quantidadeBytes;
             }
         }
         finally
         {
             ArrayPool<byte>.Shared.Return(buffer, clearArray: true);
+        }
+    }
+
+    private async Task<(long Tamanho, string HashSha256)> ReconstruirArquivoAsync(
+        string caminhoArquivoOriginal,
+        string caminhoArquivoReconstruido,
+        IReadOnlyList<InformacaoBlocoArquivo> blocos)
+    {
+        var buffer = ArrayPool<byte>.Shared.Rent(TamanhoBloco);
+        using var hashArquivo = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+        long tamanhoReconstruido = 0;
+
+        try
+        {
+            await using var fluxoOriginal = new FileStream(
+                caminhoArquivoOriginal,
+                FileMode.Open,
+                FileAccess.Read,
+                FileShare.Read,
+                bufferSize: 4096,
+                FileOptions.Asynchronous | FileOptions.SequentialScan);
+            await using var fluxoReconstruido = new FileStream(
+                caminhoArquivoReconstruido,
+                FileMode.CreateNew,
+                FileAccess.Write,
+                FileShare.None,
+                bufferSize: 4096,
+                FileOptions.Asynchronous | FileOptions.SequentialScan);
+
+            foreach (var bloco in blocos)
+            {
+                fluxoOriginal.Position = bloco.Deslocamento;
+                using var hashBloco = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+                await CopiarBlocoAsync(fluxoOriginal, fluxoReconstruido, buffer, bloco, hashArquivo, hashBloco);
+                var hashBlocoCalculado = ConverterHashSha256(hashBloco.GetHashAndReset());
+                Assert.Equal(bloco.HashSha256, hashBlocoCalculado);
+                tamanhoReconstruido = checked(tamanhoReconstruido + bloco.Comprimento);
+            }
+
+            return (tamanhoReconstruido, ConverterHashSha256(hashArquivo.GetHashAndReset()));
+        }
+        finally
+        {
+            ArrayPool<byte>.Shared.Return(buffer, clearArray: true);
+        }
+    }
+
+    private static async Task CopiarBlocoAsync(
+        Stream fluxoOrigem,
+        Stream fluxoDestino,
+        byte[] buffer,
+        InformacaoBlocoArquivo bloco,
+        IncrementalHash hashArquivo,
+        IncrementalHash hashBloco)
+    {
+        var bytesRestantes = bloco.Comprimento;
+
+        while (bytesRestantes > 0)
+        {
+            var bytesLidos = await fluxoOrigem.ReadAsync(buffer.AsMemory(0, Math.Min(bytesRestantes, buffer.Length)));
+            Assert.True(bytesLidos > 0);
+            await fluxoDestino.WriteAsync(buffer.AsMemory(0, bytesLidos));
+            hashArquivo.AppendData(buffer.AsSpan(0, bytesLidos));
+            hashBloco.AppendData(buffer.AsSpan(0, bytesLidos));
+            bytesRestantes -= bytesLidos;
+        }
+    }
+
+    private static async Task<string> CalcularHashSha256Async(string caminhoArquivo)
+    {
+        await using var fluxoArquivo = new FileStream(caminhoArquivo, FileMode.Open, FileAccess.Read, FileShare.Read);
+        var hash = await SHA256.HashDataAsync(fluxoArquivo);
+
+        return ConverterHashSha256(hash);
+    }
+
+    private static string ConverterHashSha256(byte[] hash)
+    {
+        return Convert.ToHexString(hash).ToLowerInvariant();
+    }
+
+    private static void PreencherBuffer(byte[] buffer, int quantidadeBytes, int deslocamentoInicial)
+    {
+        for (var indice = 0; indice < quantidadeBytes; indice++)
+        {
+            buffer[indice] = (byte)((deslocamentoInicial + indice) % 251);
         }
     }
 }

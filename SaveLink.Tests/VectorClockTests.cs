@@ -5,85 +5,85 @@ namespace SaveLink.Tests;
 public sealed class VectorClockTests
 {
     [Fact]
-    public void Increment_AdvancesOnlySpecifiedDevice()
+    public void Incrementar_QuandoHaDoisDispositivos_DeveAvancarSomenteOsRelogiosIndicados()
     {
-        var firstDeviceId = Guid.NewGuid();
-        var secondDeviceId = Guid.NewGuid();
-        var clock = new VectorClock();
+        var idPrimeiroDispositivo = Guid.NewGuid();
+        var idSegundoDispositivo = Guid.NewGuid();
+        var relogio = new VectorClock();
 
-        clock.Increment(firstDeviceId);
-        clock.Increment(firstDeviceId);
-        clock.Increment(secondDeviceId);
+        relogio.Incrementar(idPrimeiroDispositivo);
+        relogio.Incrementar(idPrimeiroDispositivo);
+        relogio.Incrementar(idSegundoDispositivo);
 
-        Assert.Equal(2, clock.GetSequenceNumber(firstDeviceId));
-        Assert.Equal(1, clock.GetSequenceNumber(secondDeviceId));
+        Assert.Equal(2, relogio.ObterNumeroSequencial(idPrimeiroDispositivo));
+        Assert.Equal(1, relogio.ObterNumeroSequencial(idSegundoDispositivo));
     }
 
     [Fact]
-    public void Merge_TakesMaximumSequenceNumberForEachDevice()
+    public void Mesclar_QuandoRelogiosTemValoresDiferentes_DeveManterMaiorNumeroPorDispositivo()
     {
-        var firstDeviceId = Guid.NewGuid();
-        var secondDeviceId = Guid.NewGuid();
-        var localClock = new VectorClock(new Dictionary<Guid, long>
+        var idPrimeiroDispositivo = Guid.NewGuid();
+        var idSegundoDispositivo = Guid.NewGuid();
+        var relogioLocal = new VectorClock(new Dictionary<Guid, long>
         {
-            [firstDeviceId] = 2,
-            [secondDeviceId] = 4
+            [idPrimeiroDispositivo] = 2,
+            [idSegundoDispositivo] = 4
         });
-        var remoteClock = new VectorClock(new Dictionary<Guid, long>
+        var relogioRemoto = new VectorClock(new Dictionary<Guid, long>
         {
-            [firstDeviceId] = 5,
-            [secondDeviceId] = 1
+            [idPrimeiroDispositivo] = 5,
+            [idSegundoDispositivo] = 1
         });
 
-        localClock.Merge(remoteClock);
+        relogioLocal.Mesclar(relogioRemoto);
 
-        Assert.Equal(5, localClock.GetSequenceNumber(firstDeviceId));
-        Assert.Equal(4, localClock.GetSequenceNumber(secondDeviceId));
-        Assert.Equal(5, remoteClock.GetSequenceNumber(firstDeviceId));
-        Assert.Equal(1, remoteClock.GetSequenceNumber(secondDeviceId));
+        Assert.Equal(5, relogioLocal.ObterNumeroSequencial(idPrimeiroDispositivo));
+        Assert.Equal(4, relogioLocal.ObterNumeroSequencial(idSegundoDispositivo));
+        Assert.Equal(5, relogioRemoto.ObterNumeroSequencial(idPrimeiroDispositivo));
+        Assert.Equal(1, relogioRemoto.ObterNumeroSequencial(idSegundoDispositivo));
     }
 
     [Theory]
-    [InlineData(1, 0, VectorClockRelation.HappenedAfter)]
-    [InlineData(0, 1, VectorClockRelation.HappenedBefore)]
-    [InlineData(1, 1, VectorClockRelation.Equal)]
-    public void CompareTo_WithSingleDevice_ReturnsCausalRelation(
-        long localSequenceNumber,
-        long remoteSequenceNumber,
-        VectorClockRelation expectedRelation)
+    [InlineData(1, 0, RelacaoRelogioVetorial.AconteceuDepois)]
+    [InlineData(0, 1, RelacaoRelogioVetorial.AconteceuAntes)]
+    [InlineData(1, 1, RelacaoRelogioVetorial.Igual)]
+    public void CompararCom_QuandoHaUmDispositivo_DeveRetornarRelacaoCausal(
+        long numeroLocal,
+        long numeroRemoto,
+        RelacaoRelogioVetorial relacaoEsperada)
     {
-        var deviceId = Guid.NewGuid();
-        var localClock = new VectorClock(new Dictionary<Guid, long> { [deviceId] = localSequenceNumber });
-        var remoteClock = new VectorClock(new Dictionary<Guid, long> { [deviceId] = remoteSequenceNumber });
+        var idDispositivo = Guid.NewGuid();
+        var relogioLocal = new VectorClock(new Dictionary<Guid, long> { [idDispositivo] = numeroLocal });
+        var relogioRemoto = new VectorClock(new Dictionary<Guid, long> { [idDispositivo] = numeroRemoto });
 
-        var relation = localClock.CompareTo(remoteClock);
+        var relacaoObtida = relogioLocal.CompararCom(relogioRemoto);
 
-        Assert.Equal(expectedRelation, relation);
+        Assert.Equal(relacaoEsperada, relacaoObtida);
     }
 
     [Fact]
-    public void CompareTo_WithIndependentChanges_ReturnsConcurrent()
+    public void CompararCom_QuandoAlteracoesSaoIndependentes_DeveRetornarConcorrente()
     {
-        var firstDeviceId = Guid.NewGuid();
-        var secondDeviceId = Guid.NewGuid();
-        var localClock = new VectorClock(new Dictionary<Guid, long> { [firstDeviceId] = 1 });
-        var remoteClock = new VectorClock(new Dictionary<Guid, long> { [secondDeviceId] = 1 });
+        var idPrimeiroDispositivo = Guid.NewGuid();
+        var idSegundoDispositivo = Guid.NewGuid();
+        var relogioLocal = new VectorClock(new Dictionary<Guid, long> { [idPrimeiroDispositivo] = 1 });
+        var relogioRemoto = new VectorClock(new Dictionary<Guid, long> { [idSegundoDispositivo] = 1 });
 
-        var relation = localClock.CompareTo(remoteClock);
+        var relacaoObtida = relogioLocal.CompararCom(relogioRemoto);
 
-        Assert.Equal(VectorClockRelation.Concurrent, relation);
+        Assert.Equal(RelacaoRelogioVetorial.Concorrente, relacaoObtida);
     }
 
     [Fact]
-    public void SequenceNumbers_ReturnsSnapshotThatCannotMutateClock()
+    public void CopiaNumerosSequenciais_QuandoRelogioMuda_DevePermanecerInalterada()
     {
-        var deviceId = Guid.NewGuid();
-        var clock = new VectorClock(new Dictionary<Guid, long> { [deviceId] = 3 });
-        var snapshot = clock.SequenceNumbers;
+        var idDispositivo = Guid.NewGuid();
+        var relogio = new VectorClock(new Dictionary<Guid, long> { [idDispositivo] = 3 });
+        var copiaNumerosSequenciais = relogio.SequenceNumbers;
 
-        clock.Increment(deviceId);
+        relogio.Incrementar(idDispositivo);
 
-        Assert.Equal(3, snapshot[deviceId]);
-        Assert.Equal(4, clock.GetSequenceNumber(deviceId));
+        Assert.Equal(3, copiaNumerosSequenciais[idDispositivo]);
+        Assert.Equal(4, relogio.ObterNumeroSequencial(idDispositivo));
     }
 }

@@ -2,22 +2,20 @@
 
 public partial class MainPage : ContentPage
 {
-	int count = 0;
+	private int _contador;
 
 	public MainPage()
 	{
 		InitializeComponent();
 	}
 
-	private void OnCounterClicked(object? sender, EventArgs e)
+	private void AoClicarContador(object? origemEvento, EventArgs argumentosEvento)
 	{
-		count++;
+		_contador = checked(_contador + 1);
+		BotaoContador.Text = _contador == 1
+			? $"Clicked {_contador} time"
+			: $"Clicked {_contador} times";
 
-		if (count == 1)
-			CounterBtn.Text = $"Clicked {count} time";
-		else
-			CounterBtn.Text = $"Clicked {count} times";
-
-		SemanticScreenReader.Announce(CounterBtn.Text);
+		SemanticScreenReader.Announce(BotaoContador.Text);
 	}
 }
