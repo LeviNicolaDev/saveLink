@@ -1,5 +1,7 @@
 ﻿using CommunityToolkit.Maui;
 using Microsoft.Extensions.Logging;
+using SaveLink.App.Persistence;
+using SaveLink.Core.Interfaces;
 
 namespace SaveLink.App;
 
@@ -16,6 +18,9 @@ public static class MauiProgram
 				configuradorFontes.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
 				configuradorFontes.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
 			});
+
+		construtorAplicativo.Services.AddSingleton<AppDbContext>();
+		construtorAplicativo.Services.AddSingleton<IFileMetadataRepository, SqliteFileMetadataRepository>();
 
 #if DEBUG
 		construtorAplicativo.Logging.AddDebug();
