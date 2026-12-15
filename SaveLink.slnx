@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="SaveLink.App.Tests/SaveLink.App.Tests.csproj" />
   <Project Path="SaveLink.App/SaveLink.App.csproj" Id="58cb2310-5e32-48d0-a3cb-0d89b6617c60">
     <Deploy Solution="Debug|*" />
   </Project>
