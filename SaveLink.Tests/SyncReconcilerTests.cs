@@ -58,7 +58,7 @@ public sealed class SyncReconcilerTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task ReconcileAsync_QuandoTamanhoEModificadoMudam_DeveAtualizarHashMesmoComMesmoTamanho()
+    public async Task ReconcileAsync_QuandoTamanhoPermaneceIgualEDataDeModificacaoMuda_DeveAtualizarHash()
     {
         var caminhoArquivo = Path.Combine(_diretorioTemporario, "notes.txt");
         await File.WriteAllTextAsync(caminhoArquivo, "new");
