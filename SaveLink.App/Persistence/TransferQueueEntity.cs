@@ -9,6 +9,8 @@ public sealed class TransferQueueEntity
     public int Id { get; set; }
 
     [Indexed]
+    public string FileHash { get; set; } = string.Empty;
+
     public string RelativePath { get; set; } = string.Empty;
 
     public string Direction { get; set; } = string.Empty;
@@ -17,7 +19,11 @@ public sealed class TransferQueueEntity
 
     public int TotalChunks { get; set; }
 
+    public DateTime EnqueuedUtc { get; set; }
+
     public int LastAckedChunkIndex { get; set; } = -1;
 
-    public DateTime EnqueuedUtc { get; set; }
+    public string Status { get; set; } = "Queued";
+
+    public DateTime UpdatedAt { get; set; }
 }

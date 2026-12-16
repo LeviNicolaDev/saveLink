@@ -10,4 +10,10 @@ public interface IServicoDivisaoArquivo
         string caminhoArquivo,
         int tamanhoBloco = TamanhoBlocoPadrao,
         CancellationToken tokenCancelamento = default);
+
+    Task<ResultadoDivisaoArquivo> DividirArquivoAsync(
+        string caminhoArquivo,
+        int tamanhoBloco,
+        int indiceInicialBloco,
+        CancellationToken tokenCancelamento = default);
 }
