@@ -53,6 +53,21 @@ public sealed class FileChunkingServiceTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task DividirArquivoAsync_QuandoRetomaAposChunkConfirmado_DeveRetornarSomenteChunksPendentes()
+    {
+        var caminhoArquivo = Path.Combine(_diretorioTemporario, "resume.bin");
+        await CriarArquivoAsync(caminhoArquivo, TamanhoBloco * 2 + 19);
+        var servico = new ServicoDivisaoArquivo();
+
+        var resultado = await servico.DividirArquivoAsync(caminhoArquivo, TamanhoBloco, 2);
+
+        Assert.Collection(
+            resultado.Blocos,
+            bloco => Assert.Equal((2, (long)TamanhoBloco * 2, 19), (bloco.IndiceBloco, bloco.Deslocamento, bloco.Comprimento)));
+        Assert.Equal(await CalcularHashSha256Async(caminhoArquivo), resultado.HashArquivoSha256);
+    }
+
+    [Fact]
     public async Task DividirArquivoAsync_QuandoArquivoGrande_DeveProcessarTodosOsBlocos()
     {
         var caminhoArquivo = Path.Combine(_diretorioTemporario, "large.bin");
