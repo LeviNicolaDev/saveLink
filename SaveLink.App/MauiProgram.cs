@@ -1,7 +1,10 @@
 ﻿using CommunityToolkit.Maui;
 using Microsoft.Extensions.Logging;
+using Microsoft.Maui.Storage;
 using SaveLink.App.Persistence;
+using SaveLink.App.Security;
 using SaveLink.Core.Interfaces;
+using SaveLink.Core.Security;
 using SaveLink.Core.Services;
 
 namespace SaveLink.App;
@@ -21,6 +24,8 @@ public static class MauiProgram
 			});
 
 		construtorAplicativo.Services.AddSingleton<AppDbContext>();
+		construtorAplicativo.Services.AddSingleton<ISecureStorage>(_ => SecureStorage.Default);
+		construtorAplicativo.Services.AddSingleton<ISecureKeyStore, SecureKeyStore>();
 		construtorAplicativo.Services.AddSingleton<IFileMetadataRepository, SqliteFileMetadataRepository>();
 		construtorAplicativo.Services.AddSingleton<ITransferQueueService, SqliteTransferQueueService>();
 
