@@ -6,31 +6,59 @@ namespace SaveLink.App.Security;
 
 public sealed class SecureKeyStore(ISecureStorage secureStorage, ILogger<SecureKeyStore> logger) : ISecureKeyStore
 {
-    private const string StorageKeyPrefix = "savelink/private-key/";
+    private const string PrivateKeyStoragePrefix = "savelink/private-key/";
+    private const string SharedKeyStoragePrefix = "savelink/shared-key/";
     private const int MaximumStorageValueLength = 8 * 1024;
-    private const int MaximumPrivateKeyLength = MaximumStorageValueLength * 3 / 4;
+    private const int MaximumKeyLength = MaximumStorageValueLength * 3 / 4;
 
-    public async Task SavePrivateKeyAsync(
+    public Task SavePrivateKeyAsync(
         string keyId,
         byte[] keyData,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) =>
+        SaveKeyAsync(PrivateKeyStoragePrefix, keyId, keyData, cancellationToken);
+
+    public Task<byte[]?> GetPrivateKeyAsync(
+        string keyId,
+        CancellationToken cancellationToken = default) =>
+        GetKeyAsync(PrivateKeyStoragePrefix, keyId, cancellationToken);
+
+    public Task RemoveKeyAsync(string keyId, CancellationToken cancellationToken = default) =>
+        RemoveKeyAsync(PrivateKeyStoragePrefix, keyId, cancellationToken);
+
+    public Task SaveSharedKeyAsync(
+        string keyId,
+        byte[] keyData,
+        CancellationToken cancellationToken = default) =>
+        SaveKeyAsync(SharedKeyStoragePrefix, keyId, keyData, cancellationToken);
+
+    public Task<byte[]?> GetSharedKeyAsync(
+        string keyId,
+        CancellationToken cancellationToken = default) =>
+        GetKeyAsync(SharedKeyStoragePrefix, keyId, cancellationToken);
+
+    public Task RemoveSharedKeyAsync(string keyId, CancellationToken cancellationToken = default) =>
+        RemoveKeyAsync(SharedKeyStoragePrefix, keyId, cancellationToken);
+
+    private async Task SaveKeyAsync(
+        string prefix,
+        string keyId,
+        byte[] keyData,
+        CancellationToken cancellationToken)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(keyId);
         ArgumentNullException.ThrowIfNull(keyData);
         cancellationToken.ThrowIfCancellationRequested();
-        ValidarTamanhoDaChave(keyId, keyData.Length);
+        ValidarTamanhoDaChave(prefix, keyId, keyData.Length);
 
         var chaveCodificada = Convert.ToBase64String(keyData);
-        await secureStorage.SetAsync(CriarIdArmazenamento(keyId), chaveCodificada).ConfigureAwait(false);
+        await secureStorage.SetAsync(CriarIdArmazenamento(prefix, keyId), chaveCodificada).ConfigureAwait(false);
     }
 
-    public async Task<byte[]?> GetPrivateKeyAsync(
-        string keyId,
-        CancellationToken cancellationToken = default)
+    private async Task<byte[]?> GetKeyAsync(string prefix, string keyId, CancellationToken cancellationToken)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(keyId);
         cancellationToken.ThrowIfCancellationRequested();
-        var idArmazenamento = CriarIdArmazenamento(keyId);
+        var idArmazenamento = CriarIdArmazenamento(prefix, keyId);
 
         string? chaveCodificada;
 
@@ -40,7 +68,7 @@ public sealed class SecureKeyStore(ISecureStorage secureStorage, ILogger<SecureK
         }
         catch (Exception exception)
         {
-            logger.LogWarning(exception, "A chave privada não pôde ser lida; é necessário parear novamente.");
+            logger.LogWarning(exception, "A chave segura não pôde ser lida; é necessário parear novamente.");
             LimparArmazenamentoInacessivel();
             return null;
         }
@@ -61,32 +89,31 @@ public sealed class SecureKeyStore(ISecureStorage secureStorage, ILogger<SecureK
 
             if (chave.Length == 0)
             {
-                throw new FormatException("O valor armazenado não contém uma chave privada.");
+                throw new FormatException("O valor armazenado não contém uma chave válida.");
             }
 
             return chave;
         }
         catch (FormatException exception)
         {
-            logger.LogWarning(exception, "A chave privada armazenada está inválida; é necessário parear novamente.");
+            logger.LogWarning(exception, "A chave segura armazenada está inválida; é necessário parear novamente.");
             LimparArmazenamentoInacessivel();
             return null;
         }
     }
 
-    public Task RemoveKeyAsync(string keyId, CancellationToken cancellationToken = default)
+    private Task RemoveKeyAsync(string prefix, string keyId, CancellationToken cancellationToken)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(keyId);
         cancellationToken.ThrowIfCancellationRequested();
-
-        secureStorage.Remove(CriarIdArmazenamento(keyId));
+        secureStorage.Remove(CriarIdArmazenamento(prefix, keyId));
 
         return Task.CompletedTask;
     }
 
-    private static string CriarIdArmazenamento(string keyId)
+    private static string CriarIdArmazenamento(string prefix, string keyId)
     {
-        var storageKey = $"{StorageKeyPrefix}{keyId}";
+        var storageKey = $"{prefix}{keyId}";
 
         if (storageKey.Length > 255)
         {
@@ -96,13 +123,13 @@ public sealed class SecureKeyStore(ISecureStorage secureStorage, ILogger<SecureK
         return storageKey;
     }
 
-    private static void ValidarTamanhoDaChave(string keyId, int tamanho)
+    private static void ValidarTamanhoDaChave(string prefix, string keyId, int tamanho)
     {
-        CriarIdArmazenamento(keyId);
+        CriarIdArmazenamento(prefix, keyId);
 
-        if (tamanho is <= 0 or > MaximumPrivateKeyLength)
+        if (tamanho is <= 0 or > MaximumKeyLength)
         {
-            throw new ArgumentOutOfRangeException(nameof(tamanho), "O tamanho da chave privada não é suportado pelo armazenamento seguro.");
+            throw new ArgumentOutOfRangeException(nameof(tamanho), "O tamanho da chave não é suportado pelo armazenamento seguro.");
         }
     }
 

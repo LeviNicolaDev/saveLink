@@ -15,4 +15,8 @@ public sealed class PairedDeviceEntity
     public DateTime UltimaAtividadeUtc { get; set; }
 
     public bool EstaAutorizado { get; set; }
+
+    public string? EnderecoIpLocal { get; set; }
+
+    public int? PortaTcp { get; set; }
 }

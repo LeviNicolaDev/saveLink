@@ -5,4 +5,6 @@ public sealed record DispositivoPareado(
     string NomeDispositivo,
     string ChavePublica,
     DateTime UltimaAtividadeUtc,
-    bool EstaAutorizado);
+    bool EstaAutorizado,
+    string? EnderecoIpLocal = null,
+    int? PortaTcp = null);
