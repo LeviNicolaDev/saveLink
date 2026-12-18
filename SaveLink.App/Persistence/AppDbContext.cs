@@ -46,25 +46,32 @@ public sealed class AppDbContext
         await _connection.CreateTableAsync<TransferQueueEntity>().ConfigureAwait(false);
         await GarantirColunasDaFilaDeTransferenciaAsync().ConfigureAwait(false);
         await _connection.CreateTableAsync<PairedDeviceEntity>().ConfigureAwait(false);
+        await GarantirColunasDoDispositivoPareadoAsync().ConfigureAwait(false);
     }
 
     private async Task GarantirColunasDaFilaDeTransferenciaAsync()
     {
-        await GarantirColunaAsync("FileHash", "TEXT NOT NULL DEFAULT ''").ConfigureAwait(false);
-        await GarantirColunaAsync("Status", "TEXT NOT NULL DEFAULT 'Queued'").ConfigureAwait(false);
-        await GarantirColunaAsync("UpdatedAt", "TEXT NOT NULL DEFAULT '1970-01-01T00:00:00.0000000Z'").ConfigureAwait(false);
+        await GarantirColunaAsync("TransferQueueEntity", "FileHash", "TEXT NOT NULL DEFAULT ''").ConfigureAwait(false);
+        await GarantirColunaAsync("TransferQueueEntity", "Status", "TEXT NOT NULL DEFAULT 'Queued'").ConfigureAwait(false);
+        await GarantirColunaAsync("TransferQueueEntity", "UpdatedAt", "TEXT NOT NULL DEFAULT '1970-01-01T00:00:00.0000000Z'").ConfigureAwait(false);
     }
 
-    private async Task GarantirColunaAsync(string nomeColuna, string definicaoColuna)
+    private async Task GarantirColunasDoDispositivoPareadoAsync()
+    {
+        await GarantirColunaAsync("PairedDeviceEntity", "EnderecoIpLocal", "TEXT NULL").ConfigureAwait(false);
+        await GarantirColunaAsync("PairedDeviceEntity", "PortaTcp", "INTEGER NULL").ConfigureAwait(false);
+    }
+
+    private async Task GarantirColunaAsync(string nomeTabela, string nomeColuna, string definicaoColuna)
     {
         var existeColuna = await _connection.ExecuteScalarAsync<int>(
-            "SELECT COUNT(*) FROM pragma_table_info('TransferQueueEntity') WHERE name = ?",
+            $"SELECT COUNT(*) FROM pragma_table_info('{nomeTabela}') WHERE name = ?",
             nomeColuna).ConfigureAwait(false);
 
         if (existeColuna == 0)
         {
             await _connection.ExecuteAsync(
-                $"ALTER TABLE TransferQueueEntity ADD COLUMN {nomeColuna} {definicaoColuna}").ConfigureAwait(false);
+                $"ALTER TABLE {nomeTabela} ADD COLUMN {nomeColuna} {definicaoColuna}").ConfigureAwait(false);
         }
     }
 }

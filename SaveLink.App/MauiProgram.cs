@@ -27,6 +27,7 @@ public static class MauiProgram
 		construtorAplicativo.Services.AddSingleton<ISecureStorage>(_ => SecureStorage.Default);
 		construtorAplicativo.Services.AddSingleton<ISecureKeyStore, SecureKeyStore>();
 		construtorAplicativo.Services.AddSingleton<IFileMetadataRepository, SqliteFileMetadataRepository>();
+		construtorAplicativo.Services.AddSingleton<IPairedDeviceRepository, SqlitePairedDeviceRepository>();
 		construtorAplicativo.Services.AddSingleton<ITransferQueueService, SqliteTransferQueueService>();
 
 #if DEBUG
