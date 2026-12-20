@@ -2,14 +2,17 @@
 
 public partial class App : Application
 {
-	public App()
+	private readonly AppShell _appShell;
+
+	public App(AppShell appShell)
 	{
 		InitializeComponent();
 		UserAppTheme = AppTheme.Unspecified;
+		_appShell = appShell;
 	}
 
 	protected override Window CreateWindow(IActivationState? estadoAtivacao)
 	{
-		return new Window(new AppShell());
+		return new Window(_appShell);
 	}
 }
