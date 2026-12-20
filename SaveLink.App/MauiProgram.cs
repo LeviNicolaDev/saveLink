@@ -30,8 +30,10 @@ public static class MauiProgram
 
 		construtorAplicativo.Services.AddSingleton<AppShell>();
 		construtorAplicativo.Services.AddTransient<MainPage>();
+		construtorAplicativo.Services.AddTransient<DashboardPage>();
 		construtorAplicativo.Services.AddTransient<OnboardingPage>();
 		construtorAplicativo.Services.AddTransient<PairingPage>();
+		construtorAplicativo.Services.AddTransient<DashboardViewModel>();
 		construtorAplicativo.Services.AddTransient<OnboardingViewModel>();
 		construtorAplicativo.Services.AddTransient<PairingViewModel>();
 		construtorAplicativo.Services.AddTransient(

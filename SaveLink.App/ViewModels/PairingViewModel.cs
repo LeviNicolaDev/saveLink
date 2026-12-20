@@ -200,7 +200,7 @@ public sealed partial class PairingViewModel : ObservableObject
     private async Task ContinuarParaPainelAsync()
     {
         var shell = Shell.Current ?? throw new InvalidOperationException("A navegação do aplicativo não está disponível.");
-        await shell.GoToAsync(nameof(MainPage));
+        await shell.GoToAsync(nameof(DashboardPage));
     }
 
     private async Task ProcessarQrLidoNaUiAsync(string qrPayload)

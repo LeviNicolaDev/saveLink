@@ -10,9 +10,10 @@ public partial class AppShell : Shell
 	{
 		InitializeComponent();
 		InicioContent.Content = Preferences.Default.Get("onboardingCompleted", false)
-			? serviceProvider.GetRequiredService<MainPage>()
+			? serviceProvider.GetRequiredService<DashboardPage>()
 			: serviceProvider.GetRequiredService<OnboardingPage>();
 		Routing.RegisterRoute(nameof(MainPage), typeof(MainPage));
+		Routing.RegisterRoute(nameof(DashboardPage), typeof(DashboardPage));
 		Routing.RegisterRoute(nameof(PairingPage), typeof(PairingPage));
 	}
 }
