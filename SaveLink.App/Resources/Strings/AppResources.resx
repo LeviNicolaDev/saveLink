@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+	<value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+	<value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+	<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+	<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Navigation_Dashboard" xml:space="preserve">
+	<value>Dashboard</value>
+  </data>
+  <data name="Dashboard_Title" xml:space="preserve">
+	<value>Dashboard</value>
+  </data>
+  <data name="Dashboard_Eyebrow" xml:space="preserve">
+	<value>YOUR PRIVATE SYNC SPACE</value>
+  </data>
+  <data name="Dashboard_Heading" xml:space="preserve">
+	<value>Your files, in sync.</value>
+  </data>
+  <data name="Dashboard_Description" xml:space="preserve">
+	<value>Keep your files available across your paired devices.</value>
+  </data>
+  <data name="Dashboard_StatusReady" xml:space="preserve">
+	<value>Ready to sync</value>
+  </data>
+  <data name="Dashboard_ReadyDetails" xml:space="preserve">
+	<value>Pair a device to get started.</value>
+  </data>
+</root>
