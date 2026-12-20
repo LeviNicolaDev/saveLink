@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:localization="clr-namespace:SaveLink.App.Localization"
+             xmlns:viewModels="clr-namespace:SaveLink.App.ViewModels"
+             xmlns:services="clr-namespace:SaveLink.App.Services"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="SaveLink.App.Views.SettingsPage"
+             x:Name="SettingsRoot"
+             x:DataType="viewModels:SettingsViewModel"
+             Title="{localization:LocalizedString Settings_Title}"
+             BackgroundColor="{AppThemeBinding Light={StaticResource LightBackground}, Dark={StaticResource DarkBackground}}">
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior EventName="Appearing"
+                                        BindingContext="{Binding BindingContext, Source={x:Reference SettingsRoot}}"
+                                        x:DataType="viewModels:SettingsViewModel"
+                                        Command="{Binding RefreshLogsCommand}" />
+    </ContentPage.Behaviors>
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <Label Text="{localization:LocalizedString Settings_Heading}"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="{localization:LocalizedString Settings_SyncScope}" FontAttributes="Bold" />
+            <Picker ItemsSource="{Binding SyncScopes}"
+                    ItemDisplayBinding="{Binding Label}"
+                    SelectedItem="{Binding SelectedSyncScope, Mode=TwoWay}" />
+            <Label Text="{localization:LocalizedString Settings_SyncRoot}" FontAttributes="Bold" />
+            <Entry Text="{Binding SyncRootPath, Mode=TwoWay}"
+                   Placeholder="{localization:LocalizedString Settings_SyncRootPlaceholder}"
+                   Keyboard="Text" />
+            <Label Text="{Binding ErrorMessage}" TextColor="Red" />
+            <Label Text="{localization:LocalizedString Settings_NetworkPort}" FontAttributes="Bold" />
+            <Entry Text="{Binding NetworkPortText, Mode=TwoWay}"
+                   Keyboard="Numeric"
+                   MaxLength="5" />
+            <Label Text="{Binding PortErrorMessage}" TextColor="Red" />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <Label Text="{localization:LocalizedString Settings_EnableRelay}"
+                       VerticalOptions="Center" />
+                <Switch Grid.Column="1" IsToggled="{Binding RelayEnabled, Mode=TwoWay}" />
+            </Grid>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <Label Text="{localization:LocalizedString Settings_Logs}"
+                       FontSize="20"
+                       FontAttributes="Bold" />
+                <Button Grid.Column="1"
+                        Text="{localization:LocalizedString Common_Refresh}"
+                        Command="{Binding RefreshLogsCommand}"
+                        HorizontalOptions="End" />
+            </Grid>
+            <CollectionView ItemsSource="{Binding Logs}"
+                            SelectionMode="None"
+                            HeightRequest="360">
+                <CollectionView.EmptyView>
+                    <Label Text="{localization:LocalizedString Settings_NoLogs}"
+                           Padding="8"
+                           TextColor="{AppThemeBinding Light={StaticResource LightMutedText}, Dark={StaticResource DarkMutedText}}" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="services:SystemLogEntry">
+                        <Border Margin="0,0,0,6" Padding="10"
+                                Stroke="{AppThemeBinding Light={StaticResource LightBorder}, Dark={StaticResource DarkBorder}}"
+                                BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+                            <VerticalStackLayout Spacing="3">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="{Binding Level}" FontAttributes="Bold" />
+                                    <Label Grid.Column="1" Text="{Binding Timestamp, StringFormat='{0:g}'}" FontSize="12" />
+                                </Grid>
+                                <Label Text="{Binding Message}" FontSize="12" LineBreakMode="WordWrap" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

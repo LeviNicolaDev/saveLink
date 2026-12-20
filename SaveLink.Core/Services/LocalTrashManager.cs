@@ -1,4 +1,5 @@
 using System.Text.Json;
+using SaveLink.Core.Domain;
 
 namespace SaveLink.Core.Services;
 
@@ -69,6 +70,70 @@ public sealed class LocalTrashManager : ITrashManager
 
                 throw;
             }
+        }
+        finally
+        {
+            _semaforo.Release();
+        }
+    }
+
+    public async Task<IReadOnlyList<TrashItem>> GetItemsAsync(CancellationToken cancellationToken = default)
+    {
+        await _semaforo.WaitAsync(cancellationToken);
+
+        try
+        {
+            ValidarRaiz();
+
+            if (!Directory.Exists(_diretorioLixeira))
+            {
+                return [];
+            }
+
+            CriarDiretorioLixeira();
+            var itens = await CarregarManifestoAsync(cancellationToken);
+
+            return itens
+                .OrderByDescending(item => item.DeletedAtUtc)
+                .Select(item => new TrashItem(item.Id, item.RelativePath, item.DeletedAtUtc))
+                .ToArray();
+        }
+        finally
+        {
+            _semaforo.Release();
+        }
+    }
+
+    public async Task DeletePermanentlyAsync(
+        string trashItemGuid,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(trashItemGuid);
+        await _semaforo.WaitAsync(cancellationToken);
+
+        try
+        {
+            ValidarRaiz();
+            CriarDiretorioLixeira();
+            var itens = await CarregarManifestoAsync(cancellationToken);
+            var id = NormalizarId(trashItemGuid);
+            var item = itens.FirstOrDefault(
+                item => string.Equals(item.Id, id, StringComparison.OrdinalIgnoreCase));
+
+            if (item is null)
+            {
+                throw new FileNotFoundException("O item não foi encontrado na lixeira.", trashItemGuid);
+            }
+
+            var caminhoLixeira = ResolverCaminhoLixeira(item.Id);
+
+            if (File.Exists(caminhoLixeira))
+            {
+                File.Delete(caminhoLixeira);
+            }
+
+            itens.Remove(item);
+            await SalvarManifestoAsync(itens, cancellationToken);
         }
         finally
         {

@@ -3,12 +3,14 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Maui.Devices;
 using Microsoft.Maui.Storage;
 using SaveLink.App.Persistence;
+using SaveLink.App.Services;
 using SaveLink.App.ViewModels;
 using SaveLink.App.Views;
 using SaveLink.App.Security;
 using SaveLink.Core.Interfaces;
 using SaveLink.Core.Security;
 using SaveLink.Core.Services;
+using Serilog;
 using ZXing.Net.Maui.Controls;
 
 namespace SaveLink.App;
@@ -28,26 +30,45 @@ public static class MauiProgram
 				configuradorFontes.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
 			});
 
+		var diretorioLogs = Path.Combine(FileSystem.AppDataDirectory, "logs");
+		Directory.CreateDirectory(diretorioLogs);
+		var logSink = new InMemoryLogSink();
+		var logger = new LoggerConfiguration()
+			.MinimumLevel.Information()
+			.WriteTo.File(
+				Path.Combine(diretorioLogs, "savelink-.log"),
+				rollingInterval: RollingInterval.Day)
+			.WriteTo.Sink(logSink)
+			.CreateLogger();
+		construtorAplicativo.Logging.ClearProviders();
+		construtorAplicativo.Logging.AddSerilog(logger, dispose: true);
+
 		construtorAplicativo.Services.AddSingleton<AppShell>();
 		construtorAplicativo.Services.AddTransient<MainPage>();
 		construtorAplicativo.Services.AddTransient<DashboardPage>();
 		construtorAplicativo.Services.AddTransient<OnboardingPage>();
 		construtorAplicativo.Services.AddTransient<PairingPage>();
+		construtorAplicativo.Services.AddTransient<FileExplorerPage>();
+		construtorAplicativo.Services.AddTransient<TrashPage>();
+		construtorAplicativo.Services.AddTransient<SettingsPage>();
 		construtorAplicativo.Services.AddTransient<DashboardViewModel>();
 		construtorAplicativo.Services.AddTransient<OnboardingViewModel>();
 		construtorAplicativo.Services.AddTransient<PairingViewModel>();
+		construtorAplicativo.Services.AddTransient<FileExplorerViewModel>();
+		construtorAplicativo.Services.AddTransient<TrashViewModel>();
+		construtorAplicativo.Services.AddTransient<SettingsViewModel>();
 		construtorAplicativo.Services.AddTransient(
 			_ => new DeviceKeyExchange(Guid.NewGuid(), DeviceInfo.Current.Name));
 		construtorAplicativo.Services.AddSingleton<AppDbContext>();
+		construtorAplicativo.Services.AddSingleton<IPreferences>(_ => Preferences.Default);
+		construtorAplicativo.Services.AddSingleton<AppSettings>();
+		construtorAplicativo.Services.AddSingleton(logSink);
+		construtorAplicativo.Services.AddSingleton<TrashManagerFactory>();
 		construtorAplicativo.Services.AddSingleton<ISecureStorage>(_ => SecureStorage.Default);
 		construtorAplicativo.Services.AddSingleton<ISecureKeyStore, SecureKeyStore>();
 		construtorAplicativo.Services.AddSingleton<IFileMetadataRepository, SqliteFileMetadataRepository>();
 		construtorAplicativo.Services.AddSingleton<IPairedDeviceRepository, SqlitePairedDeviceRepository>();
 		construtorAplicativo.Services.AddSingleton<ITransferQueueService, SqliteTransferQueueService>();
-
-#if DEBUG
-		construtorAplicativo.Logging.AddDebug();
-#endif
 
 		return construtorAplicativo.Build();
 	}

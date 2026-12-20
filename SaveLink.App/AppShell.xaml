@@ -6,9 +6,20 @@
     xmlns:localization="clr-namespace:SaveLink.App.Localization"
     Title="SaveLink">
 
-    <ShellContent
-        x:Name="InicioContent"
-        Title="SaveLink"
-        Route="inicio" />
+    <FlyoutItem Title="{localization:LocalizedString Navigation_Dashboard}" Route="dashboard">
+        <ShellContent
+            x:Name="InicioContent"
+            Title="{localization:LocalizedString Navigation_Dashboard}"
+            Route="inicio" />
+    </FlyoutItem>
+    <FlyoutItem Title="{localization:LocalizedString Navigation_Explorer}" Route="explorer">
+        <ShellContent x:Name="ExplorerContent" Title="{localization:LocalizedString Navigation_Explorer}" />
+    </FlyoutItem>
+    <FlyoutItem Title="{localization:LocalizedString Navigation_Trash}" Route="trash">
+        <ShellContent x:Name="TrashContent" Title="{localization:LocalizedString Navigation_Trash}" />
+    </FlyoutItem>
+    <FlyoutItem Title="{localization:LocalizedString Navigation_Settings}" Route="settings">
+        <ShellContent x:Name="SettingsContent" Title="{localization:LocalizedString Navigation_Settings}" />
+    </FlyoutItem>
 
 </Shell>

@@ -12,8 +12,14 @@ public partial class AppShell : Shell
 		InicioContent.Content = Preferences.Default.Get("onboardingCompleted", false)
 			? serviceProvider.GetRequiredService<DashboardPage>()
 			: serviceProvider.GetRequiredService<OnboardingPage>();
+		ExplorerContent.Content = serviceProvider.GetRequiredService<FileExplorerPage>();
+		TrashContent.Content = serviceProvider.GetRequiredService<TrashPage>();
+		SettingsContent.Content = serviceProvider.GetRequiredService<SettingsPage>();
 		Routing.RegisterRoute(nameof(MainPage), typeof(MainPage));
 		Routing.RegisterRoute(nameof(DashboardPage), typeof(DashboardPage));
 		Routing.RegisterRoute(nameof(PairingPage), typeof(PairingPage));
+		Routing.RegisterRoute(nameof(FileExplorerPage), typeof(FileExplorerPage));
+		Routing.RegisterRoute(nameof(TrashPage), typeof(TrashPage));
+		Routing.RegisterRoute(nameof(SettingsPage), typeof(SettingsPage));
 	}
 }

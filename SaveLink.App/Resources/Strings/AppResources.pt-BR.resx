@@ -153,4 +153,94 @@
   <data name="Pairing_Continue" xml:space="preserve">
 	<value>Continuar para o painel</value>
   </data>
+  <data name="Navigation_Explorer" xml:space="preserve">
+	<value>Arquivos</value>
+  </data>
+  <data name="Navigation_Trash" xml:space="preserve">
+	<value>Lixeira</value>
+  </data>
+  <data name="Navigation_Settings" xml:space="preserve">
+	<value>Configurações</value>
+  </data>
+  <data name="Common_Refresh" xml:space="preserve">
+	<value>Atualizar</value>
+  </data>
+  <data name="Explorer_Title" xml:space="preserve">
+	<value>Explorador de arquivos</value>
+  </data>
+  <data name="Explorer_Heading" xml:space="preserve">
+	<value>Arquivos rastreados</value>
+  </data>
+  <data name="Explorer_Empty" xml:space="preserve">
+	<value>Nenhum arquivo rastreado.</value>
+  </data>
+  <data name="Explorer_StatusDeleted" xml:space="preserve">
+	<value>Excluído</value>
+  </data>
+  <data name="Explorer_StatusSynced" xml:space="preserve">
+	<value>Disponível</value>
+  </data>
+  <data name="Explorer_StatusMissing" xml:space="preserve">
+	<value>Ausente localmente</value>
+  </data>
+  <data name="Trash_Title" xml:space="preserve">
+	<value>Lixeira</value>
+  </data>
+  <data name="Trash_Heading" xml:space="preserve">
+	<value>Arquivos excluídos</value>
+  </data>
+  <data name="Trash_Empty" xml:space="preserve">
+	<value>A lixeira está vazia.</value>
+  </data>
+  <data name="Trash_Restore" xml:space="preserve">
+	<value>Restaurar</value>
+  </data>
+  <data name="Trash_DeletePermanently" xml:space="preserve">
+	<value>Excluir definitivamente</value>
+  </data>
+  <data name="Trash_Restored" xml:space="preserve">
+	<value>Arquivo restaurado ao local original.</value>
+  </data>
+  <data name="Trash_DeletedPermanently" xml:space="preserve">
+	<value>Arquivo excluído definitivamente.</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+	<value>Configurações</value>
+  </data>
+  <data name="Settings_Heading" xml:space="preserve">
+	<value>Configurações do aplicativo</value>
+  </data>
+  <data name="Settings_SyncScope" xml:space="preserve">
+	<value>Escopo de sincronização</value>
+  </data>
+  <data name="Settings_ScopeFolder" xml:space="preserve">
+	<value>Pasta</value>
+  </data>
+  <data name="Settings_ScopeSelectedFiles" xml:space="preserve">
+	<value>Arquivos selecionados</value>
+  </data>
+  <data name="Settings_SyncRoot" xml:space="preserve">
+	<value>Caminho da pasta de sincronização</value>
+  </data>
+  <data name="Settings_SyncRootPlaceholder" xml:space="preserve">
+	<value>Informe um caminho absoluto</value>
+  </data>
+  <data name="Settings_InvalidSyncRoot" xml:space="preserve">
+	<value>Informe um caminho absoluto válido.</value>
+  </data>
+  <data name="Settings_NetworkPort" xml:space="preserve">
+	<value>Porta de rede (1–65535)</value>
+  </data>
+  <data name="Settings_InvalidPort" xml:space="preserve">
+	<value>Informe uma porta entre 1 e 65535.</value>
+  </data>
+  <data name="Settings_EnableRelay" xml:space="preserve">
+	<value>Ativar Relay na nuvem</value>
+  </data>
+  <data name="Settings_Logs" xml:space="preserve">
+	<value>Logs do sistema</value>
+  </data>
+  <data name="Settings_NoLogs" xml:space="preserve">
+	<value>Nenhum log disponível.</value>
+  </data>
 </root>
