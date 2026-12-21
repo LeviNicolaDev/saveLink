@@ -2,8 +2,12 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.Maui.Devices;
 using Microsoft.Maui.Storage;
+using Microsoft.Maui.LifecycleEvents;
 using SaveLink.App.Persistence;
 using SaveLink.App.Services;
+#if WINDOWS
+using SaveLink.App.Platforms.Windows;
+#endif
 using SaveLink.App.ViewModels;
 using SaveLink.App.Views;
 using SaveLink.App.Security;
@@ -29,6 +33,10 @@ public static class MauiProgram
 				configuradorFontes.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
 				configuradorFontes.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
 			});
+#if WINDOWS
+		construtorAplicativo.ConfigureLifecycleEvents(eventos =>
+			eventos.AddWindows(janelas => janelas.OnWindowCreated(WindowsBackgroundIntegration.Attach)));
+#endif
 
 		var diretorioLogs = Path.Combine(FileSystem.AppDataDirectory, "logs");
 		Directory.CreateDirectory(diretorioLogs);
@@ -69,6 +77,8 @@ public static class MauiProgram
 		construtorAplicativo.Services.AddSingleton<IFileMetadataRepository, SqliteFileMetadataRepository>();
 		construtorAplicativo.Services.AddSingleton<IPairedDeviceRepository, SqlitePairedDeviceRepository>();
 		construtorAplicativo.Services.AddSingleton<ITransferQueueService, SqliteTransferQueueService>();
+		construtorAplicativo.Services.AddSingleton<ISyncReconciler, SyncReconciler>();
+		construtorAplicativo.Services.AddSingleton<BackgroundSyncCoordinator>();
 
 		return construtorAplicativo.Build();
 	}
