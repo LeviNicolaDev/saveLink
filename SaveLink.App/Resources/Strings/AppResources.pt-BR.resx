@@ -33,4 +33,67 @@
   <data name="Dashboard_ReadyDetails" xml:space="preserve">
 	<value>Pareie um dispositivo para começar.</value>
   </data>
+  <data name="Onboarding_Title" xml:space="preserve">
+	<value>Bem-vindo ao SaveLink</value>
+  </data>
+  <data name="Onboarding_Eyebrow" xml:space="preserve">
+	<value>SINCRONIZAÇÃO PRIVADA DE ARQUIVOS</value>
+  </data>
+  <data name="Onboarding_Heading" xml:space="preserve">
+	<value>Seus arquivos onde você precisar.</value>
+  </data>
+  <data name="Onboarding_Description" xml:space="preserve">
+	<value>Pareie seus dispositivos uma vez para manter seus arquivos sincronizados com criptografia de ponta a ponta.</value>
+  </data>
+  <data name="Onboarding_StartPairing" xml:space="preserve">
+	<value>Parear dispositivo</value>
+  </data>
+  <data name="Pairing_Title" xml:space="preserve">
+	<value>Parear dispositivo</value>
+  </data>
+  <data name="Pairing_TabShowQr" xml:space="preserve">
+	<value>Exibir meu QR Code</value>
+  </data>
+  <data name="Pairing_TabScanOrPin" xml:space="preserve">
+	<value>Escanear QR / digitar PIN</value>
+  </data>
+  <data name="Pairing_ShowQrInstructions" xml:space="preserve">
+	<value>Escaneie este código no outro dispositivo. O código expira em cinco minutos.</value>
+  </data>
+  <data name="Pairing_PinLabel" xml:space="preserve">
+	<value>PIN de uso único</value>
+  </data>
+  <data name="Pairing_ScanInstructions" xml:space="preserve">
+	<value>Escaneie o QR Code exibido no outro dispositivo. A troca de chaves começa automaticamente.</value>
+  </data>
+  <data name="Pairing_CameraUnavailable" xml:space="preserve">
+	<value>A leitura pela câmera não está disponível. Cole o conteúdo do QR Code e digite o PIN de seis dígitos abaixo.</value>
+  </data>
+  <data name="Pairing_CameraPermissionDenied" xml:space="preserve">
+	<value>O acesso à câmera não foi autorizado. Cole o conteúdo do QR Code e digite o PIN de seis dígitos abaixo.</value>
+  </data>
+  <data name="Pairing_ManualQrLabel" xml:space="preserve">
+	<value>Conteúdo do QR Code do outro dispositivo</value>
+  </data>
+  <data name="Pairing_ManualPinLabel" xml:space="preserve">
+	<value>PIN de seis dígitos</value>
+  </data>
+  <data name="Pairing_ManualSubmit" xml:space="preserve">
+	<value>Parear com PIN</value>
+  </data>
+  <data name="Pairing_ManualQrRequired" xml:space="preserve">
+	<value>Informe o conteúdo do QR Code do outro dispositivo.</value>
+  </data>
+  <data name="Pairing_InvalidPin" xml:space="preserve">
+	<value>Digite um PIN de seis dígitos.</value>
+  </data>
+  <data name="Pairing_ExchangeFailed" xml:space="preserve">
+	<value>O QR Code ou PIN é inválido ou expirou. Tente parear novamente.</value>
+  </data>
+  <data name="Pairing_Success" xml:space="preserve">
+	<value>Dispositivo pareado. A chave compartilhada foi armazenada com segurança neste dispositivo.</value>
+  </data>
+  <data name="Pairing_Continue" xml:space="preserve">
+	<value>Continuar para o painel</value>
+  </data>
 </root>

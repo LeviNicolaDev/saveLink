@@ -14,15 +14,17 @@ public sealed class LocalizedStringExtension : IMarkupExtension
 
     public string Key { get; set; } = string.Empty;
 
-    public object ProvideValue(IServiceProvider serviceProvider)
+    public object ProvideValue(IServiceProvider serviceProvider) => ObterTexto(Key);
+
+    public static string ObterTexto(string chave)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(Key);
+        ArgumentException.ThrowIfNullOrWhiteSpace(chave);
 
         var cultura = CultureInfo.CurrentUICulture.Name.Equals("pt-BR", StringComparison.OrdinalIgnoreCase)
             ? CultureInfo.GetCultureInfo("pt-BR")
             : CultureInfo.GetCultureInfo("en-US");
 
-        return Recursos.GetString(Key, cultura)
-            ?? throw new InvalidOperationException($"Localized resource '{Key}' was not found for culture '{cultura.Name}'.");
+        return Recursos.GetString(chave, cultura)
+            ?? throw new InvalidOperationException($"Localized resource '{chave}' was not found for culture '{cultura.Name}'.");
     }
 }

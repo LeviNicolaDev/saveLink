@@ -33,4 +33,67 @@
   <data name="Dashboard_ReadyDetails" xml:space="preserve">
 	<value>Pair a device to get started.</value>
   </data>
+  <data name="Onboarding_Title" xml:space="preserve">
+	<value>Welcome to SaveLink</value>
+  </data>
+  <data name="Onboarding_Eyebrow" xml:space="preserve">
+	<value>PRIVATE FILE SYNC</value>
+  </data>
+  <data name="Onboarding_Heading" xml:space="preserve">
+	<value>Your files, everywhere you need them.</value>
+  </data>
+  <data name="Onboarding_Description" xml:space="preserve">
+	<value>Pair your devices once to keep your files synchronized with end-to-end encryption.</value>
+  </data>
+  <data name="Onboarding_StartPairing" xml:space="preserve">
+	<value>Pair a device</value>
+  </data>
+  <data name="Pairing_Title" xml:space="preserve">
+	<value>Pair a device</value>
+  </data>
+  <data name="Pairing_TabShowQr" xml:space="preserve">
+	<value>Show my QR code</value>
+  </data>
+  <data name="Pairing_TabScanOrPin" xml:space="preserve">
+	<value>Scan QR / enter PIN</value>
+  </data>
+  <data name="Pairing_ShowQrInstructions" xml:space="preserve">
+	<value>Scan this code on the other device. The code expires after five minutes.</value>
+  </data>
+  <data name="Pairing_PinLabel" xml:space="preserve">
+	<value>One-time PIN</value>
+  </data>
+  <data name="Pairing_ScanInstructions" xml:space="preserve">
+	<value>Scan the QR code shown on the other device. The key exchange starts automatically.</value>
+  </data>
+  <data name="Pairing_CameraUnavailable" xml:space="preserve">
+	<value>Camera scanning is unavailable. You can paste the QR contents and enter its six-digit PIN below.</value>
+  </data>
+  <data name="Pairing_CameraPermissionDenied" xml:space="preserve">
+	<value>Camera access was not granted. You can paste the QR contents and enter its six-digit PIN below.</value>
+  </data>
+  <data name="Pairing_ManualQrLabel" xml:space="preserve">
+	<value>QR contents from the other device</value>
+  </data>
+  <data name="Pairing_ManualPinLabel" xml:space="preserve">
+	<value>Six-digit PIN</value>
+  </data>
+  <data name="Pairing_ManualSubmit" xml:space="preserve">
+	<value>Pair with PIN</value>
+  </data>
+  <data name="Pairing_ManualQrRequired" xml:space="preserve">
+	<value>Enter the QR contents from the other device.</value>
+  </data>
+  <data name="Pairing_InvalidPin" xml:space="preserve">
+	<value>Enter a six-digit PIN.</value>
+  </data>
+  <data name="Pairing_ExchangeFailed" xml:space="preserve">
+	<value>The QR code or PIN is invalid or expired. Try pairing again.</value>
+  </data>
+  <data name="Pairing_Success" xml:space="preserve">
+	<value>Device paired. The shared key is stored securely on this device.</value>
+  </data>
+  <data name="Pairing_Continue" xml:space="preserve">
+	<value>Continue to dashboard</value>
+  </data>
 </root>
