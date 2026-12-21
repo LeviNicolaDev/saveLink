@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:localization="clr-namespace:SaveLink.App.Localization"
+             xmlns:viewModels="clr-namespace:SaveLink.App.ViewModels"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:models="clr-namespace:SaveLink.App.ViewModels"
+             x:Class="SaveLink.App.Views.DashboardPage"
+             x:Name="DashboardRoot"
+             x:DataType="viewModels:DashboardViewModel"
+             Title="{localization:LocalizedString Dashboard_Title}"
+             BackgroundColor="{AppThemeBinding Light={StaticResource LightBackground}, Dark={StaticResource DarkBackground}}">
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior EventName="Appearing"
+                                        BindingContext="{Binding BindingContext, Source={x:Reference DashboardRoot}}"
+                                        x:DataType="viewModels:DashboardViewModel"
+                                        Command="{Binding StartMonitoringCommand}" />
+        <toolkit:EventToCommandBehavior EventName="Disappearing"
+                                        BindingContext="{Binding BindingContext, Source={x:Reference DashboardRoot}}"
+                                        x:DataType="viewModels:DashboardViewModel"
+                                        Command="{Binding StopMonitoringCommand}" />
+    </ContentPage.Behaviors>
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="16">
+            <VerticalStackLayout Spacing="6">
+                <Label Text="{localization:LocalizedString Dashboard_Eyebrow}"
+                       TextColor="{AppThemeBinding Light={StaticResource LightPrimary}, Dark={StaticResource DarkPrimary}}"
+                       FontSize="12"
+                       CharacterSpacing="1.2" />
+                <Label Text="{localization:LocalizedString Dashboard_Heading}"
+                       FontSize="30"
+                       FontAttributes="Bold"
+                       SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="{localization:LocalizedString Dashboard_Description}"
+                       TextColor="{AppThemeBinding Light={StaticResource LightMutedText}, Dark={StaticResource DarkMutedText}}"
+                       FontSize="15" />
+            </VerticalStackLayout>
+
+            <Border Padding="16"
+                    Stroke="{AppThemeBinding Light={StaticResource LightBorder}, Dark={StaticResource DarkBorder}}"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+                <Grid ColumnDefinitions="Auto,*"
+                      ColumnSpacing="12">
+                    <Ellipse WidthRequest="14"
+                             HeightRequest="14"
+                             Fill="{Binding TransportColor}"
+                             VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1"
+                                         Spacing="4">
+                        <Label Text="{Binding TransportStatus}"
+                               FontAttributes="Bold" />
+                        <Label Text="{localization:LocalizedString Dashboard_ConnectedDevices}"
+                               FontSize="13"
+                               TextColor="{AppThemeBinding Light={StaticResource LightMutedText}, Dark={StaticResource DarkMutedText}}" />
+                        <Label Text="{Binding ConnectedDevicesCount}"
+                               FontSize="20"
+                               FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*,*"
+                  ColumnSpacing="8">
+                <Border Padding="12"
+                        Stroke="{AppThemeBinding Light={StaticResource LightBorder}, Dark={StaticResource DarkBorder}}"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="14" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="5">
+                        <Ellipse WidthRequest="9" HeightRequest="9" Fill="#2D9B6F" />
+                        <Label Text="{Binding LanDevicesCount}" FontSize="24" FontAttributes="Bold" />
+                        <Label Text="{localization:LocalizedString Dashboard_DevicesLan}" FontSize="11" LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1"
+                        Padding="12"
+                        Stroke="{AppThemeBinding Light={StaticResource LightBorder}, Dark={StaticResource DarkBorder}}"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="14" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="5">
+                        <Ellipse WidthRequest="9" HeightRequest="9" Fill="#2878C7" />
+                        <Label Text="{Binding RelayDevicesCount}" FontSize="24" FontAttributes="Bold" />
+                        <Label Text="{localization:LocalizedString Dashboard_DevicesRelay}" FontSize="11" LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="2"
+                        Padding="12"
+                        Stroke="{AppThemeBinding Light={StaticResource LightBorder}, Dark={StaticResource DarkBorder}}"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="14" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="5">
+                        <Ellipse WidthRequest="9" HeightRequest="9" Fill="#808080" />
+                        <Label Text="{Binding OfflineDevicesCount}" FontSize="24" FontAttributes="Bold" />
+                        <Label Text="{localization:LocalizedString Dashboard_DevicesOffline}" FontSize="11" LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*"
+                  ColumnSpacing="12">
+                <Border Padding="16"
+                        Stroke="{AppThemeBinding Light={StaticResource LightBorder}, Dark={StaticResource DarkBorder}}"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="16" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="{localization:LocalizedString Dashboard_Speed}"
+                               FontSize="13"
+                               TextColor="{AppThemeBinding Light={StaticResource LightMutedText}, Dark={StaticResource DarkMutedText}}" />
+                        <Label Text="{Binding CurrentSpeed}"
+                               FontSize="22"
+                               FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1"
+                        Padding="16"
+                        Stroke="{AppThemeBinding Light={StaticResource LightBorder}, Dark={StaticResource DarkBorder}}"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="16" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="{localization:LocalizedString Dashboard_Ping}"
+                               FontSize="13"
+                               TextColor="{AppThemeBinding Light={StaticResource LightMutedText}, Dark={StaticResource DarkMutedText}}" />
+                        <Label Text="{Binding PingText}"
+                               FontSize="22"
+                               FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Border Padding="16"
+                    Stroke="{AppThemeBinding Light={StaticResource LightBorder}, Dark={StaticResource DarkBorder}}"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{localization:LocalizedString Dashboard_ActiveTransfer}"
+                           FontSize="17"
+                           FontAttributes="Bold" />
+                    <Label Text="{Binding ActiveTransferName}"
+                           LineBreakMode="MiddleTruncation" />
+                    <ProgressBar Progress="{Binding TransferProgress}"
+                                 ProgressColor="{AppThemeBinding Light={StaticResource LightPrimary}, Dark={StaticResource DarkPrimary}}" />
+                    <Label Text="{Binding TransferProgressText}"
+                           HorizontalTextAlignment="End"
+                           FontSize="13" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="{localization:LocalizedString Dashboard_RecentActivity}"
+                   FontSize="20"
+                   FontAttributes="Bold" />
+            <CollectionView ItemsSource="{Binding Activities}"
+                            SelectionMode="None"
+                            HeightRequest="260">
+                <CollectionView.EmptyView>
+                    <Label Text="{localization:LocalizedString Dashboard_NoActivity}"
+                           Padding="8"
+                           TextColor="{AppThemeBinding Light={StaticResource LightMutedText}, Dark={StaticResource DarkMutedText}}" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:ActivityLogItem">
+                        <Border Margin="0,0,0,8"
+                                Padding="12"
+                                Stroke="{AppThemeBinding Light={StaticResource LightBorder}, Dark={StaticResource DarkBorder}}"
+                                BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+                            <Grid ColumnDefinitions="*,Auto"
+                                  RowDefinitions="Auto,Auto"
+                                  ColumnSpacing="8"
+                                  RowSpacing="4">
+                                <Label Text="{Binding FileName}"
+                                       FontAttributes="Bold"
+                                       LineBreakMode="TailTruncation" />
+                                <Label Grid.Column="1"
+                                       Text="{Binding Status}"
+                                       FontSize="12"
+                                       HorizontalTextAlignment="End" />
+                                <Label Grid.Row="1"
+                                       Grid.ColumnSpan="2"
+                                       Text="{Binding UpdatedAt}"
+                                       FontSize="12"
+                                       TextColor="{AppThemeBinding Light={StaticResource LightMutedText}, Dark={StaticResource DarkMutedText}}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

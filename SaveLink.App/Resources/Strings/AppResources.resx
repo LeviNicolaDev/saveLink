@@ -27,6 +27,63 @@
   <data name="Dashboard_Description" xml:space="preserve">
 	<value>Keep your files available across your paired devices.</value>
   </data>
+  <data name="Dashboard_ConnectedDevices" xml:space="preserve">
+	<value>Connected devices</value>
+  </data>
+  <data name="Dashboard_DevicesLan" xml:space="preserve">
+	<value>LAN P2P</value>
+  </data>
+  <data name="Dashboard_DevicesRelay" xml:space="preserve">
+	<value>Cloud relay</value>
+  </data>
+  <data name="Dashboard_DevicesOffline" xml:space="preserve">
+	<value>Offline</value>
+  </data>
+  <data name="Dashboard_Speed" xml:space="preserve">
+	<value>Current speed</value>
+  </data>
+  <data name="Dashboard_Ping" xml:space="preserve">
+	<value>Connection ping</value>
+  </data>
+  <data name="Dashboard_PingUnavailable" xml:space="preserve">
+	<value>Not available</value>
+  </data>
+  <data name="Dashboard_TransportLan" xml:space="preserve">
+	<value>Connected via LAN P2P</value>
+  </data>
+  <data name="Dashboard_TransportRelay" xml:space="preserve">
+	<value>Connected via cloud relay</value>
+  </data>
+  <data name="Dashboard_TransportOffline" xml:space="preserve">
+	<value>Offline</value>
+  </data>
+  <data name="Dashboard_ActiveTransfer" xml:space="preserve">
+	<value>Active transfer</value>
+  </data>
+  <data name="Dashboard_NoActiveTransfer" xml:space="preserve">
+	<value>No active transfer</value>
+  </data>
+  <data name="Dashboard_RecentActivity" xml:space="preserve">
+	<value>Recent activity</value>
+  </data>
+  <data name="Dashboard_NoActivity" xml:space="preserve">
+	<value>No recent activity</value>
+  </data>
+  <data name="Dashboard_ActivityQueued" xml:space="preserve">
+	<value>Queued</value>
+  </data>
+  <data name="Dashboard_ActivityInProgress" xml:space="preserve">
+	<value>In progress</value>
+  </data>
+  <data name="Dashboard_ActivityCompleted" xml:space="preserve">
+	<value>Completed</value>
+  </data>
+  <data name="Dashboard_ActivityFailed" xml:space="preserve">
+	<value>Failed</value>
+  </data>
+  <data name="Dashboard_ActivityUnknown" xml:space="preserve">
+	<value>Status unavailable</value>
+  </data>
   <data name="Dashboard_StatusReady" xml:space="preserve">
 	<value>Ready to sync</value>
   </data>
