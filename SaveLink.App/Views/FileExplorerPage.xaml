@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:localization="clr-namespace:SaveLink.App.Localization"
+             xmlns:viewModels="clr-namespace:SaveLink.App.ViewModels"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="SaveLink.App.Views.FileExplorerPage"
+             x:Name="ExplorerRoot"
+             x:DataType="viewModels:FileExplorerViewModel"
+             Title="{localization:LocalizedString Explorer_Title}"
+             BackgroundColor="{AppThemeBinding Light={StaticResource LightBackground}, Dark={StaticResource DarkBackground}}">
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior EventName="Appearing"
+                                        BindingContext="{Binding BindingContext, Source={x:Reference ExplorerRoot}}"
+                                        x:DataType="viewModels:FileExplorerViewModel"
+                                        Command="{Binding RefreshCommand}" />
+    </ContentPage.Behaviors>
+    <Grid Padding="20" RowDefinitions="Auto,Auto,Auto,*" RowSpacing="14">
+        <Label Text="{localization:LocalizedString Explorer_Heading}"
+               FontSize="26"
+               FontAttributes="Bold"
+               SemanticProperties.HeadingLevel="Level1" />
+        <Button Grid.Row="1"
+                Text="{localization:LocalizedString Common_Refresh}"
+                Command="{Binding RefreshCommand}"
+                HorizontalOptions="Start" />
+        <Label Grid.Row="2" Text="{Binding ErrorMessage}" TextColor="Red" />
+        <CollectionView Grid.Row="3" ItemsSource="{Binding Items}" SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Label Text="{localization:LocalizedString Explorer_Empty}"
+                       Padding="8"
+                       TextColor="{AppThemeBinding Light={StaticResource LightMutedText}, Dark={StaticResource DarkMutedText}}" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="viewModels:TrackedFileViewItem">
+                    <Border Margin="0,0,0,8" Padding="14"
+                            Stroke="{AppThemeBinding Light={StaticResource LightBorder}, Dark={StaticResource DarkBorder}}"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12" />
+                        </Border.StrokeShape>
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="4">
+                            <Label Text="{Binding RelativePath}" FontAttributes="Bold" LineBreakMode="MiddleTruncation" />
+                            <Label Grid.Column="1" Text="{Binding Status}" FontSize="12" HorizontalTextAlignment="End" />
+                            <Label Grid.Row="1" Text="{Binding FileSizeBytes, StringFormat='{0:N0} bytes'}" FontSize="12"
+                                   TextColor="{AppThemeBinding Light={StaticResource LightMutedText}, Dark={StaticResource DarkMutedText}}" />
+                            <Label Grid.Row="1" Grid.Column="1" Text="{Binding LastModified}" FontSize="12" HorizontalTextAlignment="End"
+                                   TextColor="{AppThemeBinding Light={StaticResource LightMutedText}, Dark={StaticResource DarkMutedText}}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
