@@ -11,5 +11,13 @@ public class MainApplication : MauiApplication
 	{
 	}
 
-	protected override MauiApp CreateMauiApp() => MauiProgram.CreateMauiApp();
+	public static IServiceProvider? ServiceProvider { get; private set; }
+
+	protected override MauiApp CreateMauiApp()
+	{
+		var aplicativo = MauiProgram.CreateMauiApp();
+		ServiceProvider = aplicativo.Services;
+		BackgroundReconciliationScheduler.Schedule(this);
+		return aplicativo;
+	}
 }

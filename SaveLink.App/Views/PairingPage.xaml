@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:localization="clr-namespace:SaveLink.App.Localization"
+             xmlns:viewModels="clr-namespace:SaveLink.App.ViewModels"
+             xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.MAUI.Controls"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="SaveLink.App.Views.PairingPage"
+             x:Name="PairingRoot"
+             x:DataType="viewModels:PairingViewModel"
+             Title="{localization:LocalizedString Pairing_Title}"
+             BackgroundColor="{AppThemeBinding Light={StaticResource LightBackground}, Dark={StaticResource DarkBackground}}">
+    <Grid Padding="16"
+          RowDefinitions="Auto,*"
+          RowSpacing="16">
+        <Grid ColumnDefinitions="*,*"
+              ColumnSpacing="8">
+            <Button Text="{localization:LocalizedString Pairing_TabShowQr}"
+                    Command="{Binding SelecionarAbaQrCommand}"
+                    FontSize="13"
+                    Padding="8,12"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
+                    TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}">
+                <Button.Triggers>
+                    <DataTrigger TargetType="Button"
+                                 Binding="{Binding IsQrTabSelected}"
+                                 Value="True">
+                        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource LightPrimary}, Dark={StaticResource DarkPrimary}}" />
+                        <Setter Property="TextColor" Value="White" />
+                    </DataTrigger>
+                </Button.Triggers>
+            </Button>
+            <Button Grid.Column="1"
+                    Text="{localization:LocalizedString Pairing_TabScanOrPin}"
+                    Command="{Binding SelecionarAbaLeituraCommand}"
+                    FontSize="13"
+                    Padding="8,12"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
+                    TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}">
+                <Button.Triggers>
+                    <DataTrigger TargetType="Button"
+                                 Binding="{Binding IsPairTabSelected}"
+                                 Value="True">
+                        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource LightPrimary}, Dark={StaticResource DarkPrimary}}" />
+                        <Setter Property="TextColor" Value="White" />
+                    </DataTrigger>
+                </Button.Triggers>
+            </Button>
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="12">
+                <VerticalStackLayout IsVisible="{Binding IsQrTabSelected}"
+                                 Spacing="16"
+                                 HorizontalOptions="Center">
+                <Label Text="{localization:LocalizedString Pairing_ShowQrInstructions}"
+                       HorizontalTextAlignment="Center"
+                       TextColor="{AppThemeBinding Light={StaticResource LightMutedText}, Dark={StaticResource DarkMutedText}}" />
+                <Border Padding="12"
+                        Stroke="{AppThemeBinding Light={StaticResource LightBorder}, Dark={StaticResource DarkBorder}}"
+                        BackgroundColor="White"
+                        HorizontalOptions="Center">
+                    <zxing:BarcodeGeneratorView WidthRequest="240"
+                                                HeightRequest="240"
+                                                Format="QrCode"
+                                                Value="{Binding PairingQrPayload}"
+                                                ForegroundColor="#101828"
+                                                BackgroundColor="White" />
+                </Border>
+                <Label Text="{localization:LocalizedString Pairing_PinLabel}"
+                       HorizontalTextAlignment="Center"
+                       FontSize="14"
+                       TextColor="{AppThemeBinding Light={StaticResource LightMutedText}, Dark={StaticResource DarkMutedText}}" />
+                <Label Text="{Binding OneTimePin}"
+                       FontSize="32"
+                       FontAttributes="Bold"
+                       CharacterSpacing="6"
+                       HorizontalTextAlignment="Center"
+                       SemanticProperties.Description="{Binding OneTimePin}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout IsVisible="{Binding IsPairTabSelected}"
+                                 Spacing="12">
+                <Label Text="{localization:LocalizedString Pairing_ScanInstructions}"
+                       TextColor="{AppThemeBinding Light={StaticResource LightMutedText}, Dark={StaticResource DarkMutedText}}" />
+                <zxing:CameraBarcodeReaderView HeightRequest="240"
+                                               IsVisible="{Binding IsScannerVisible}">
+                    <zxing:CameraBarcodeReaderView.Behaviors>
+                        <toolkit:EventToCommandBehavior EventName="BarcodesDetected"
+                                                       BindingContext="{Binding BindingContext, Source={x:Reference PairingRoot}}"
+                                                       x:DataType="viewModels:PairingViewModel"
+                                                       Command="{Binding ProcessarQrLidoCommand}" />
+                    </zxing:CameraBarcodeReaderView.Behaviors>
+                </zxing:CameraBarcodeReaderView>
+                <Label Text="{Binding CameraMessage}"
+                       IsVisible="{Binding HasCameraMessage}"
+                       TextColor="{AppThemeBinding Light={StaticResource LightMutedText}, Dark={StaticResource DarkMutedText}}" />
+                <Label Text="{localization:LocalizedString Pairing_ManualQrLabel}"
+                       FontAttributes="Bold" />
+                <Editor Text="{Binding ManualQrPayload}"
+                        AutoSize="TextChanges"
+                        MaxLength="4096"
+                        HeightRequest="100" />
+                <Label Text="{localization:LocalizedString Pairing_ManualPinLabel}"
+                       FontAttributes="Bold" />
+                <Entry Text="{Binding ManualPin}"
+                       MaxLength="6"
+                       Keyboard="Numeric"
+                       HorizontalTextAlignment="Center" />
+                <Button Text="{localization:LocalizedString Pairing_ManualSubmit}"
+                        Command="{Binding ParearManualmenteCommand}"
+                        IsEnabled="{Binding CanStartManualPairing}"
+                        CornerRadius="12"
+                        Padding="16,12"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource LightPrimary}, Dark={StaticResource DarkPrimary}}"
+                        TextColor="White" />
+                <ActivityIndicator IsRunning="{Binding IsProcessing}"
+                                   IsVisible="{Binding IsProcessing}"
+                                   Color="{AppThemeBinding Light={StaticResource LightPrimary}, Dark={StaticResource DarkPrimary}}" />
+                <Label Text="{Binding StatusMessage}"
+                       IsVisible="{Binding HasStatusMessage}"
+                       TextColor="{AppThemeBinding Light={StaticResource LightPrimary}, Dark={StaticResource DarkPrimary}}" />
+                <Button Text="{localization:LocalizedString Pairing_Continue}"
+                        Command="{Binding ContinuarParaPainelCommand}"
+                        IsVisible="{Binding IsPaired}"
+                        CornerRadius="12"
+                        Padding="16,12" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

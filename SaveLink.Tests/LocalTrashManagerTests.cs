@@ -62,6 +62,35 @@ public sealed class LocalTrashManagerTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task GetItemsAsync_QuandoHaItensNaLixeira_DeveListarOrigemEDataDeExclusao()
+    {
+        await File.WriteAllTextAsync(Path.Combine(_diretorioTemporario, "notes.txt"), "conteúdo");
+        var gerenciador = new LocalTrashManager(_diretorioTemporario);
+        var id = await gerenciador.MoveToTrashAsync("notes.txt");
+
+        var itensObtidos = await gerenciador.GetItemsAsync();
+
+        var itemObtido = Assert.Single(itensObtidos);
+        Assert.Equal(id, itemObtido.Id);
+        Assert.Equal("notes.txt", itemObtido.RelativePath);
+        Assert.True(itemObtido.DeletedAtUtc <= DateTimeOffset.UtcNow);
+    }
+
+    [Fact]
+    public async Task DeletePermanentlyAsync_QuandoItemExiste_DeveExcluirArquivoEManifesto()
+    {
+        await File.WriteAllTextAsync(Path.Combine(_diretorioTemporario, "notes.txt"), "conteúdo");
+        var gerenciador = new LocalTrashManager(_diretorioTemporario);
+        var id = await gerenciador.MoveToTrashAsync("notes.txt");
+        var caminhoNaLixeira = Path.Combine(_diretorioTemporario, ".savelink_trash", id);
+
+        await gerenciador.DeletePermanentlyAsync(id);
+
+        Assert.False(File.Exists(caminhoNaLixeira));
+        Assert.Empty(await gerenciador.GetItemsAsync());
+    }
+
+    [Fact]
     public async Task PurgeExpiredTrashAsync_QuandoHaItensDentroEForaDaRetencao_DeveExpurgarSomenteOsExpirados()
     {
         await File.WriteAllTextAsync(Path.Combine(_diretorioTemporario, "expired.txt"), "antigo");

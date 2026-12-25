@@ -4,18 +4,33 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
-    <Color x:Key="Primary">#512BD4</Color>
-    <Color x:Key="PrimaryDark">#ac99ea</Color>
-    <Color x:Key="PrimaryDarkText">#242424</Color>
-    <Color x:Key="Secondary">#DFD8F7</Color>
-    <Color x:Key="SecondaryDarkText">#9880e5</Color>
-    <Color x:Key="Tertiary">#2B0B98</Color>
+    <Color x:Key="LightPrimary">#2E7D60</Color>
+    <Color x:Key="DarkPrimary">#95D8B6</Color>
+    <Color x:Key="LightOnPrimary">#FFFFFF</Color>
+    <Color x:Key="DarkOnPrimary">#10261B</Color>
+    <Color x:Key="LightBackground">#F5F8F5</Color>
+    <Color x:Key="DarkBackground">#111A16</Color>
+    <Color x:Key="LightSurface">#FFFFFF</Color>
+    <Color x:Key="DarkSurface">#1C2922</Color>
+    <Color x:Key="LightText">#1F2E26</Color>
+    <Color x:Key="DarkText">#EDF5F0</Color>
+    <Color x:Key="LightMutedText">#5F7167</Color>
+    <Color x:Key="DarkMutedText">#B1C0B6</Color>
+    <Color x:Key="LightBorder">#D9E5DC</Color>
+    <Color x:Key="DarkBorder">#35483B</Color>
+
+    <Color x:Key="Primary">#2E7D60</Color>
+    <Color x:Key="PrimaryDark">#95D8B6</Color>
+    <Color x:Key="PrimaryDarkText">#10261B</Color>
+    <Color x:Key="Secondary">#DBF0E3</Color>
+    <Color x:Key="SecondaryDarkText">#B1C0B6</Color>
+    <Color x:Key="Tertiary">#205B43</Color>
 
     <Color x:Key="White">White</Color>
     <Color x:Key="Black">Black</Color>
     <Color x:Key="Magenta">#D600AA</Color>
-    <Color x:Key="MidnightBlue">#190649</Color>
-    <Color x:Key="OffBlack">#1f1f1f</Color>
+    <Color x:Key="MidnightBlue">#1F2E26</Color>
+    <Color x:Key="OffBlack">#111A16</Color>
 
     <Color x:Key="Gray100">#E1E1E1</Color>
     <Color x:Key="Gray200">#C8C8C8</Color>

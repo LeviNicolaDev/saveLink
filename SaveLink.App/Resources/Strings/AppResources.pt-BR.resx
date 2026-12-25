@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+	<value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+	<value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+	<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+	<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Navigation_Dashboard" xml:space="preserve">
+	<value>Painel</value>
+  </data>
+  <data name="Dashboard_Title" xml:space="preserve">
+	<value>Painel</value>
+  </data>
+  <data name="Dashboard_Eyebrow" xml:space="preserve">
+	<value>SINCRONIZAÇÃO PRIVADA</value>
+  </data>
+  <data name="Dashboard_Heading" xml:space="preserve">
+	<value>Seus arquivos, sempre sincronizados.</value>
+  </data>
+  <data name="Dashboard_Description" xml:space="preserve">
+	<value>Acesse seus arquivos nos dispositivos pareados.</value>
+  </data>
+  <data name="Dashboard_ConnectedDevices" xml:space="preserve">
+	<value>Dispositivos conectados</value>
+  </data>
+  <data name="Dashboard_DevicesLan" xml:space="preserve">
+	<value>LAN P2P</value>
+  </data>
+  <data name="Dashboard_DevicesRelay" xml:space="preserve">
+	<value>Relay na nuvem</value>
+  </data>
+  <data name="Dashboard_DevicesOffline" xml:space="preserve">
+	<value>Offline</value>
+  </data>
+  <data name="Dashboard_Speed" xml:space="preserve">
+	<value>Velocidade atual</value>
+  </data>
+  <data name="Dashboard_Ping" xml:space="preserve">
+	<value>Ping da conexão</value>
+  </data>
+  <data name="Dashboard_PingUnavailable" xml:space="preserve">
+	<value>Indisponível</value>
+  </data>
+  <data name="Dashboard_TransportLan" xml:space="preserve">
+	<value>Conectado via LAN P2P</value>
+  </data>
+  <data name="Dashboard_TransportRelay" xml:space="preserve">
+	<value>Conectado via relay na nuvem</value>
+  </data>
+  <data name="Dashboard_TransportOffline" xml:space="preserve">
+	<value>Offline</value>
+  </data>
+  <data name="Dashboard_ActiveTransfer" xml:space="preserve">
+	<value>Transferência ativa</value>
+  </data>
+  <data name="Dashboard_NoActiveTransfer" xml:space="preserve">
+	<value>Nenhuma transferência ativa</value>
+  </data>
+  <data name="Dashboard_RecentActivity" xml:space="preserve">
+	<value>Atividades recentes</value>
+  </data>
+  <data name="Dashboard_NoActivity" xml:space="preserve">
+	<value>Nenhuma atividade recente</value>
+  </data>
+  <data name="Dashboard_ActivityQueued" xml:space="preserve">
+	<value>Na fila</value>
+  </data>
+  <data name="Dashboard_ActivityInProgress" xml:space="preserve">
+	<value>Em andamento</value>
+  </data>
+  <data name="Dashboard_ActivityCompleted" xml:space="preserve">
+	<value>Concluída</value>
+  </data>
+  <data name="Dashboard_ActivityFailed" xml:space="preserve">
+	<value>Falhou</value>
+  </data>
+  <data name="Dashboard_ActivityUnknown" xml:space="preserve">
+	<value>Status indisponível</value>
+  </data>
+  <data name="Dashboard_StatusReady" xml:space="preserve">
+	<value>Pronto para sincronizar</value>
+  </data>
+  <data name="Dashboard_ReadyDetails" xml:space="preserve">
+	<value>Pareie um dispositivo para começar.</value>
+  </data>
+  <data name="Onboarding_Title" xml:space="preserve">
+	<value>Bem-vindo ao SaveLink</value>
+  </data>
+  <data name="Onboarding_Eyebrow" xml:space="preserve">
+	<value>SINCRONIZAÇÃO PRIVADA DE ARQUIVOS</value>
+  </data>
+  <data name="Onboarding_Heading" xml:space="preserve">
+	<value>Seus arquivos onde você precisar.</value>
+  </data>
+  <data name="Onboarding_Description" xml:space="preserve">
+	<value>Pareie seus dispositivos uma vez para manter seus arquivos sincronizados com criptografia de ponta a ponta.</value>
+  </data>
+  <data name="Onboarding_StartPairing" xml:space="preserve">
+	<value>Parear dispositivo</value>
+  </data>
+  <data name="Pairing_Title" xml:space="preserve">
+	<value>Parear dispositivo</value>
+  </data>
+  <data name="Pairing_TabShowQr" xml:space="preserve">
+	<value>Exibir meu QR Code</value>
+  </data>
+  <data name="Pairing_TabScanOrPin" xml:space="preserve">
+	<value>Escanear QR / digitar PIN</value>
+  </data>
+  <data name="Pairing_ShowQrInstructions" xml:space="preserve">
+	<value>Escaneie este código no outro dispositivo. O código expira em cinco minutos.</value>
+  </data>
+  <data name="Pairing_PinLabel" xml:space="preserve">
+	<value>PIN de uso único</value>
+  </data>
+  <data name="Pairing_ScanInstructions" xml:space="preserve">
+	<value>Escaneie o QR Code exibido no outro dispositivo. A troca de chaves começa automaticamente.</value>
+  </data>
+  <data name="Pairing_CameraUnavailable" xml:space="preserve">
+	<value>A leitura pela câmera não está disponível. Cole o conteúdo do QR Code e digite o PIN de seis dígitos abaixo.</value>
+  </data>
+  <data name="Pairing_CameraPermissionDenied" xml:space="preserve">
+	<value>O acesso à câmera não foi autorizado. Cole o conteúdo do QR Code e digite o PIN de seis dígitos abaixo.</value>
+  </data>
+  <data name="Pairing_ManualQrLabel" xml:space="preserve">
+	<value>Conteúdo do QR Code do outro dispositivo</value>
+  </data>
+  <data name="Pairing_ManualPinLabel" xml:space="preserve">
+	<value>PIN de seis dígitos</value>
+  </data>
+  <data name="Pairing_ManualSubmit" xml:space="preserve">
+	<value>Parear com PIN</value>
+  </data>
+  <data name="Pairing_ManualQrRequired" xml:space="preserve">
+	<value>Informe o conteúdo do QR Code do outro dispositivo.</value>
+  </data>
+  <data name="Pairing_InvalidPin" xml:space="preserve">
+	<value>Digite um PIN de seis dígitos.</value>
+  </data>
+  <data name="Pairing_ExchangeFailed" xml:space="preserve">
+	<value>O QR Code ou PIN é inválido ou expirou. Tente parear novamente.</value>
+  </data>
+  <data name="Pairing_Success" xml:space="preserve">
+	<value>Dispositivo pareado. A chave compartilhada foi armazenada com segurança neste dispositivo.</value>
+  </data>
+  <data name="Pairing_Continue" xml:space="preserve">
+	<value>Continuar para o painel</value>
+  </data>
+  <data name="Navigation_Explorer" xml:space="preserve">
+	<value>Arquivos</value>
+  </data>
+  <data name="Navigation_Trash" xml:space="preserve">
+	<value>Lixeira</value>
+  </data>
+  <data name="Navigation_Settings" xml:space="preserve">
+	<value>Configurações</value>
+  </data>
+  <data name="Common_Refresh" xml:space="preserve">
+	<value>Atualizar</value>
+  </data>
+  <data name="Explorer_Title" xml:space="preserve">
+	<value>Explorador de arquivos</value>
+  </data>
+  <data name="Explorer_Heading" xml:space="preserve">
+	<value>Arquivos rastreados</value>
+  </data>
+  <data name="Explorer_Empty" xml:space="preserve">
+	<value>Nenhum arquivo rastreado.</value>
+  </data>
+  <data name="Explorer_StatusDeleted" xml:space="preserve">
+	<value>Excluído</value>
+  </data>
+  <data name="Explorer_StatusSynced" xml:space="preserve">
+	<value>Disponível</value>
+  </data>
+  <data name="Explorer_StatusMissing" xml:space="preserve">
+	<value>Ausente localmente</value>
+  </data>
+  <data name="Trash_Title" xml:space="preserve">
+	<value>Lixeira</value>
+  </data>
+  <data name="Trash_Heading" xml:space="preserve">
+	<value>Arquivos excluídos</value>
+  </data>
+  <data name="Trash_Empty" xml:space="preserve">
+	<value>A lixeira está vazia.</value>
+  </data>
+  <data name="Trash_Restore" xml:space="preserve">
+	<value>Restaurar</value>
+  </data>
+  <data name="Trash_DeletePermanently" xml:space="preserve">
+	<value>Excluir definitivamente</value>
+  </data>
+  <data name="Trash_Restored" xml:space="preserve">
+	<value>Arquivo restaurado ao local original.</value>
+  </data>
+  <data name="Trash_DeletedPermanently" xml:space="preserve">
+	<value>Arquivo excluído definitivamente.</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+	<value>Configurações</value>
+  </data>
+  <data name="Settings_Heading" xml:space="preserve">
+	<value>Configurações do aplicativo</value>
+  </data>
+  <data name="Settings_SyncScope" xml:space="preserve">
+	<value>Escopo de sincronização</value>
+  </data>
+  <data name="Settings_ScopeFolder" xml:space="preserve">
+	<value>Pasta</value>
+  </data>
+  <data name="Settings_ScopeSelectedFiles" xml:space="preserve">
+	<value>Arquivos selecionados</value>
+  </data>
+  <data name="Settings_SyncRoot" xml:space="preserve">
+	<value>Caminho da pasta de sincronização</value>
+  </data>
+  <data name="Settings_SyncRootPlaceholder" xml:space="preserve">
+	<value>Informe um caminho absoluto</value>
+  </data>
+  <data name="Settings_InvalidSyncRoot" xml:space="preserve">
+	<value>Informe um caminho absoluto válido.</value>
+  </data>
+  <data name="Settings_NetworkPort" xml:space="preserve">
+	<value>Porta de rede (1–65535)</value>
+  </data>
+  <data name="Settings_InvalidPort" xml:space="preserve">
+	<value>Informe uma porta entre 1 e 65535.</value>
+  </data>
+  <data name="Settings_EnableRelay" xml:space="preserve">
+	<value>Ativar Relay na nuvem</value>
+  </data>
+  <data name="Settings_Logs" xml:space="preserve">
+	<value>Logs do sistema</value>
+  </data>
+  <data name="Settings_NoLogs" xml:space="preserve">
+	<value>Nenhum log disponível.</value>
+  </data>
+</root>

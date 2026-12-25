@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:localization="clr-namespace:SaveLink.App.Localization"
+             xmlns:viewModels="clr-namespace:SaveLink.App.ViewModels"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="SaveLink.App.Views.TrashPage"
+             x:Name="TrashRoot"
+             x:DataType="viewModels:TrashViewModel"
+             Title="{localization:LocalizedString Trash_Title}"
+             BackgroundColor="{AppThemeBinding Light={StaticResource LightBackground}, Dark={StaticResource DarkBackground}}">
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior EventName="Appearing"
+                                        BindingContext="{Binding BindingContext, Source={x:Reference TrashRoot}}"
+                                        x:DataType="viewModels:TrashViewModel"
+                                        Command="{Binding RefreshCommand}" />
+    </ContentPage.Behaviors>
+    <Grid Padding="20" RowDefinitions="Auto,Auto,Auto,Auto,*" RowSpacing="14">
+        <Label Text="{localization:LocalizedString Trash_Heading}"
+               FontSize="26"
+               FontAttributes="Bold"
+               SemanticProperties.HeadingLevel="Level1" />
+        <Button Grid.Row="1"
+                Text="{localization:LocalizedString Common_Refresh}"
+                Command="{Binding RefreshCommand}"
+                HorizontalOptions="Start" />
+        <Label Grid.Row="2" Text="{Binding StatusMessage}" />
+        <Label Grid.Row="3" Text="{Binding ErrorMessage}" TextColor="Red" />
+        <CollectionView Grid.Row="4" ItemsSource="{Binding Items}" SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Label Text="{localization:LocalizedString Trash_Empty}"
+                       Padding="8"
+                       TextColor="{AppThemeBinding Light={StaticResource LightMutedText}, Dark={StaticResource DarkMutedText}}" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="viewModels:TrashEntryViewModel">
+                    <Border Margin="0,0,0,10" Padding="14"
+                            Stroke="{AppThemeBinding Light={StaticResource LightBorder}, Dark={StaticResource DarkBorder}}"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12" />
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="{Binding RelativePath}" FontAttributes="Bold" LineBreakMode="MiddleTruncation" />
+                            <Label Text="{Binding DeletedAt}" FontSize="12"
+                                   TextColor="{AppThemeBinding Light={StaticResource LightMutedText}, Dark={StaticResource DarkMutedText}}" />
+                            <HorizontalStackLayout Spacing="8">
+                                <Button Text="{localization:LocalizedString Trash_Restore}"
+                                        Command="{Binding Source={x:Reference TrashRoot}, Path=BindingContext.RestoreCommand}"
+                                        CommandParameter="{Binding .}"
+                                        HorizontalOptions="Start" />
+                                <Button Text="{localization:LocalizedString Trash_DeletePermanently}"
+                                        Command="{Binding Source={x:Reference TrashRoot}, Path=BindingContext.DeletePermanentlyCommand}"
+                                        CommandParameter="{Binding .}"
+                                        BackgroundColor="#B3261E"
+                                        TextColor="White"
+                                        HorizontalOptions="Start" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

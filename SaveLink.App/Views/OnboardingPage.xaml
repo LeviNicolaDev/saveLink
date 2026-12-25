@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:localization="clr-namespace:SaveLink.App.Localization"
+             xmlns:viewModels="clr-namespace:SaveLink.App.ViewModels"
+             x:Class="SaveLink.App.Views.OnboardingPage"
+             x:DataType="viewModels:OnboardingViewModel"
+             Title="{localization:LocalizedString Onboarding_Title}"
+             BackgroundColor="{AppThemeBinding Light={StaticResource LightBackground}, Dark={StaticResource DarkBackground}}">
+    <Grid Padding="28"
+          RowDefinitions="*,Auto"
+          RowSpacing="28">
+        <VerticalStackLayout Spacing="16"
+                             VerticalOptions="Center">
+            <Label Text="{localization:LocalizedString Onboarding_Eyebrow}"
+                   TextColor="{AppThemeBinding Light={StaticResource LightPrimary}, Dark={StaticResource DarkPrimary}}"
+                   FontSize="12"
+                   CharacterSpacing="1.2" />
+            <Label Text="{localization:LocalizedString Onboarding_Heading}"
+                   FontSize="36"
+                   FontAttributes="Bold"
+                   SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="{localization:LocalizedString Onboarding_Description}"
+                   FontSize="16"
+                   TextColor="{AppThemeBinding Light={StaticResource LightMutedText}, Dark={StaticResource DarkMutedText}}" />
+        </VerticalStackLayout>
+        <Button Grid.Row="1"
+                Text="{localization:LocalizedString Onboarding_StartPairing}"
+                Command="{Binding IniciarPareamentoCommand}"
+                FontAttributes="Bold"
+                CornerRadius="14"
+                Padding="18,14"
+                BackgroundColor="{AppThemeBinding Light={StaticResource LightPrimary}, Dark={StaticResource DarkPrimary}}"
+                TextColor="White" />
+    </Grid>
+</ContentPage>
